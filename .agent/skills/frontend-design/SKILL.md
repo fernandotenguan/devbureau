@@ -280,9 +280,9 @@ Duration based on:
 | Action | Easing | Why |
 |--------|--------|-----|
 | Entering | Ease-out | Decelerate, settle in |
-| Leaving | Ease-in | Accelerate, exit |
-| Emphasis | Ease-in-out | Smooth, deliberate |
-| Playful | Bounce | Fun, energetic |
+| Leaving | Ease-out, shorter | Snappy system response (never ease-in on UI) |
+| Moving on screen | Ease-in-out | Smooth, deliberate |
+| Playful / gestures | Spring, bounce 0.1-0.3 | Alive, interruptible |
 
 ### Performance
 
@@ -290,7 +290,7 @@ Duration based on:
 - Respect reduced-motion preference
 - Test on low-end devices
 
-For animation patterns: [animation-guide.md](animation-guide.md), for advanced: [motion-graphics.md](motion-graphics.md)
+For animation patterns: [animation-guide.md](animation-guide.md), for advanced: [motion-graphics.md](motion-graphics.md). **Whether something should animate at all, and the motion budget, is decided by the `design-engineering` skill.**
 
 ---
 
@@ -423,6 +423,7 @@ For deeper guidance on specific areas:
 | Skill | When to Use |
 |-------|-------------|
 | **frontend-design** (this) | Before coding - Learn design principles (color, typography, UX psychology) |
+| **[design-engineering](../design-engineering/SKILL.md)** | Motion budget, interaction craft, stress test, taste memory (`DESIGN.md`) |
 | **[web-design-guidelines](../web-design-guidelines/SKILL.md)** | After coding - Audit for accessibility, performance, and best practices |
 
 ## Post-Design Workflow

@@ -6,6 +6,13 @@ O que muda para você a cada versão, em linguagem simples. O `npx devbureau upd
 
 ---
 
+### [3.43.0] - 2026-11-26
+- **Novo comando `/design` para sites sem cara de IA:** cria um site ou eleva um existente seguindo um processo de estúdio. Antes de qualquer código, mostra uma direção visual pensada para o seu nicho (conceito, paleta, fontes, sites reais de referência e a lista exata do que vai se mover) com uma opção recomendada e duas alternativas. No fim, mostra prints e uma avaliação nos quatro critérios que os jurados do Awwwards usam. São só duas paradas para a sua aprovação.
+- **Movimento com propósito, não movimento em tudo:** o kit deixou de exigir animação em todas as seções e efeitos pesados em todo site. Cada animação precisa se justificar (quantas vezes a pessoa vê e para que serve), e o orçamento vai para um ou dois momentos que o visitante lembra. Rolagem suave, 3D e transições de página só entram quando o conceito pede, então os sites também ficam mais leves e rápidos.
+- **Direção por nicho:** um escritório de advocacia, um restaurante e um estúdio de games agora recebem composições, tipografia e personalidade de movimento diferentes, com a lista de clichês de cada nicho para evitar.
+- **Testado com conteúdo real:** antes da entrega, o design é conferido com nomes longos, rótulos traduzidos, listas vazias e números enormes, que é o que costuma quebrar um layout quando clientes de verdade usam.
+- **O kit aprende o seu gosto:** correções de design que você faz viram regras no `DESIGN.md` do projeto, com o motivo, para a próxima sessão não repetir o erro. Nada é gravado sem a sua aprovação.
+
 ### [3.42.0] - 2026-09-24
 - **Proteções no Mac e no Linux:** as verificações automáticas agora funcionam nos três sistemas. No Mac, antes, elas ficavam desligadas sem nenhum aviso. A instalação também passou a funcionar no Windows com a instalação padrão do Python.
 - **Guia do usuário renovado:** instalação atualizada, uma seção sobre o que o kit protege sozinho e outra sobre como atualizar ou remover. O guia agora vem junto no pacote e está linkado no topo do README.

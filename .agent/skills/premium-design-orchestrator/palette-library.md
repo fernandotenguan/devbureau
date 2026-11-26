@@ -9,7 +9,7 @@
 1. Identifique o nicho do projeto
 2. Apresente 3-5 opções ao usuário
 3. O usuário escolhe ou pede ajustes
-4. Aplique a paleta escolhida com os 5 Pilares Premium
+4. Aplique a paleta escolhida seguindo a direção aprovada no Direction Brief (`/design`)
 
 ---
 

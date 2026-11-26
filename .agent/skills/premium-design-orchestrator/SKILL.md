@@ -1,8 +1,8 @@
 ---
 name: premium-design-orchestrator
-description: Use quando o pedido envolver design premium, "site premiado", "interface imersiva", "landing page premium" ou "experiência imersiva" — orquestra a criação de interfaces de altíssimo nível usando Divulgação Progressiva, paletas premium por nicho e os 5 Pilares Premium de front-end.
-version: 1.0.0
-skills: brand-identity-extractor, premium-tech-stack, frontend-design
+description: Use quando o pedido envolver design premium ou de nicho — "site premiado", "interface imersiva", "landing page premium", "experiência imersiva", "site para [nicho]", "premium website", "award-winning site", "niche landing page" — para definir direção de arte, paleta e tipografia por nicho (estágio 2 do workflow /design).
+version: 2.0.0
+skills: brand-identity-extractor, design-engineering, premium-tech-stack, frontend-design
 ---
 
 # Premium Design Orchestrator
@@ -15,11 +15,14 @@ skills: brand-identity-extractor, premium-tech-stack, frontend-design
 
 | Arquivo | Prioridade | Conteúdo |
 |---------|-----------|----------|
+| [niche-art-direction.md](niche-art-direction.md) | 🔴 Obrigatório (só a linha do nicho) | Conceito, composição, voz tipográfica, orçamento de movimento, momentos-assinatura e clichês por nicho |
 | [palette-library.md](palette-library.md) | 🔴 Obrigatório | 14 nichos, 77 paletas premium curadas |
 | [typography-library.md](typography-library.md) | 🔴 Obrigatório | 14 nichos, 70 pairings tipográficos |
 | [design-references.md](design-references.md) | 🟡 Sob demanda | URLs de sites premiados por categoria |
 
-> 🔴 **palette-library.md + typography-library.md = SEMPRE CARREGAR quando pedido de design. design-references.md = apenas quando buscar inspiração.**
+> 🔴 **niche-art-direction.md (linha do nicho) + palette-library.md + typography-library.md (seção do nicho) = SEMPRE CARREGAR quando pedido de design. design-references.md = quando for citar referências reais no Direction Brief.**
+>
+> Para um site inteiro (novo ou refatoração), este orquestrador é o **estágio 2 do workflow `/design`**: o resultado é o Direction Brief (checkpoint ①), não código.
 
 ---
 
@@ -31,27 +34,22 @@ graph TD
     B -->|Sim: URL ou Print| C[⚡ PAUSAR → Acionar brand-identity-extractor]
     B -->|Não| D[Identificar Nicho/Segmento]
     C --> D
-    D --> E[Carregar palette-library.md + typography-library.md]
-    E --> F[Apresentar 3-5 opções de paleta + tipografia ao usuário]
-    F --> G{Usuário escolheu paleta?}
-    G -->|Sim| G2[Apresentar pairings tipográficos do nicho]
-    G -->|Quer ver mais| I[Mostrar todas as paletas do nicho]
-    I --> G
-    G2 --> G3{Usuário escolheu tipografia?}
-    G3 -->|Sim| H[Carregar premium-tech-stack]
-    G3 -->|Quer ver mais| G2
-    H --> J[Definir plano de implementação]
-    J --> K[Confirmar com usuário antes de gerar código]
-    K --> L[Gerar código com os 5 Pilares Premium]
+    D --> E[Carregar niche-art-direction + palette-library + typography-library]
+    E --> F[Montar Direction Brief: 1 direção recomendada + 2 alternativas<br/>conceito + paleta + tipografia + composição + plano de movimento]
+    F --> G{① Checkpoint: usuário aprovou uma direção?}
+    G -->|Quer ver mais| I[Mostrar mais paletas/pairings do nicho]
+    I --> F
+    G -->|Sim| H[Pilares de premium-tech-stack só se o brief justificar]
+    H --> L[Construir: composição estática → craft → movimento aprovado<br/>regras de design-engineering]
 ```
 
 ### Regras do Fluxo
 
 1. **NUNCA** gere código final sem antes confirmar o plano de implementação E a identidade visual com o usuário.
-2. **SEMPRE** apresente opções de paleta — mínimo 3, máximo 5 por vez. Inclua nome da paleta, hex codes e a essência do nicho.
-3. **SEMPRE** apresente opções de tipografia após a paleta ser escolhida — mínimo 3 pairings do nicho.
+2. **SEMPRE** apresente as opções numa única proposta (Direction Brief): uma direção recomendada + duas alternativas, cada uma com nome, hex codes, pairing tipográfico do nicho e a essência. Mais opções só se o usuário pedir.
+3. **SEMPRE** derive conceito, composição e orçamento de movimento de `niche-art-direction.md`, e cheque os clichês do nicho antes de propor.
 4. Se o usuário fornecer uma referência visual (URL ou print), **PARE** e acione imediatamente `brand-identity-extractor` para criar a biblioteca de identidade primeiro.
-5. Após escolha de paleta + tipografia, acione as diretrizes técnicas obrigatórias (`premium-tech-stack`) antes de gerar o código.
+5. Após a aprovação da direção, use `premium-tech-stack` apenas para os pilares que o brief justificou; o critério de todo movimento vem de `design-engineering`.
 6. **Pergunte** antes de decidir: o agente é um consultor, não um executor autônomo.
 7. Se o usuário quiser ver referências reais (sites completos ou elementos de UI específicos) antes de escolher paleta/tipografia, siga o "Fluxo de Apresentação ao Usuário" em `design-references.md` e só então prossiga para o passo E do diagrama.
 
@@ -132,9 +130,14 @@ Quando o usuário descrever um projeto sem mencionar nicho explícito, use estas
 - **Resultado:** Paleta, tipografia e espaçamentos extraídos automaticamente
 
 ### → premium-tech-stack
-- **Quando:** Após paleta e plano aprovados, antes de gerar código
-- **Ação:** Carregar os 5 Pilares Premium (GSAP, ScrollSmoother, Swup, Motion, Three.js)
-- **Resultado:** Código gerado obrigatoriamente com animações e experiências imersivas
+- **Quando:** Após a direção aprovada, e só se o brief justificou algum pilar
+- **Ação:** Implementar apenas os pilares escolhidos (GSAP/ScrollTrigger, smooth scroll, transições de página, vídeo, WebGL)
+- **Resultado:** Momentos-assinatura bem implementados, sem empilhar bibliotecas
+
+### → design-engineering
+- **Quando:** Ao planejar o movimento no brief e durante construção, hardening e revisão
+- **Ação:** Gate de frequência e propósito, coreografia, performance, stress test, memória de gosto (`DESIGN.md`)
+- **Resultado:** Movimento com propósito e acabamento de estúdio
 
 ### → frontend-design (existente)
 - **Quando:** Para decisões de layout, UX psychology, color theory
@@ -147,7 +150,7 @@ Quando o usuário descrever um projeto sem mencionar nicho explícito, use estas
 
 1. **Nunca** gere código sem paleta confirmada pelo usuário.
 2. **Nunca** gere layout sem declarar a abordagem topológica (assimetria, fragmentação, etc.)
-3. **Sempre** aplique os 5 Pilares Premium no código final.
+3. **Sempre** aplique só os pilares e animações do plano de movimento aprovado; nada se move sem propósito nomeado.
 4. **Sempre** pergunte antes de assumir — apresente opções, não decisões unilaterais.
 5. **Sempre** consulte `design-references.md` se o usuário pedir inspiração adicional ou referências reais de sites/elementos antes de decidir o estilo.
 6. **Sempre** que for sugerir elementos de UI específicos (botão, card, navbar, loader), consulte a seção "Bibliotecas de Elementos e Componentes UI" em `design-references.md` em vez de inventar markup do zero.

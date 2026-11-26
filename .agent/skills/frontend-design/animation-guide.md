@@ -27,7 +27,7 @@ Factors that determine animation speed:
 | Standard transitions | 200-300ms | Comfortable pace |
 | Complex animations | 300-500ms | Time to follow |
 | Page transitions | 400-600ms | Smooth handoff |
-| **Wow/Premium Effects** | 800ms+ | Dramatic, organic spring-based, layered |
+| **Marketing hero / signature moment** | 500-900ms | Seen once per visit; never on frequent UI (see `design-engineering`) |
 
 ### Choosing Duration
 
@@ -46,7 +46,7 @@ Ask yourself:
 Easing = how speed changes over time
 ├── Linear: constant speed (mechanical, robotic)
 ├── Ease-out: fast start, slow end (natural entry)
-├── Ease-in: slow start, fast end (natural exit)
+├── Ease-in: slow start, fast end (avoid on UI: delays the moment the user watches)
 └── Ease-in-out: slow both ends (smooth, deliberate)
 ```
 
@@ -54,11 +54,11 @@ Easing = how speed changes over time
 
 | Easing | Best For | Feels Like |
 |--------|----------|------------|
-| **Ease-out** | Elements entering | Arriving, settling |
-| **Ease-in** | Elements leaving | Departing, exiting |
-| **Ease-in-out** | Emphasis, loops | Deliberate, smooth |
+| **Ease-out** | Elements entering AND leaving (exit a bit faster) | Responsive, settling |
+| **Ease-in-out** | Elements moving/morphing on screen | Deliberate, smooth |
+| **Ease** | Hover, color changes | Gentle |
 | **Linear** | Continuous motion | Mechanical, constant |
-| **Bounce/Elastic** | Playful UI | Fun, energetic |
+| **Spring (bounce 0.1-0.3)** | Gestures, playful rare moments | Alive, interruptible |
 
 ### The Pattern
 
@@ -68,14 +68,15 @@ Easing = how speed changes over time
   animation-timing-function: ease-out;
 }
 
-/* Leaving view = ease-in (accelerate) */
+/* Leaving view = ease-out too, shorter duration (never ease-in on UI) */
 .exit {
-  animation-timing-function: ease-in;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  animation-duration: 200ms;
 }
 
-/* Continuous = ease-in-out */
-.continuous {
-  animation-timing-function: ease-in-out;
+/* Moving on screen = ease-in-out */
+.move {
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
 }
 ```
 

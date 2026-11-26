@@ -51,7 +51,8 @@ graph TD
 | **Kit Health**      | "doctor", "diagnóstico", "checar kit" / "saúde", "integridade", "tá tudo certo" | *(scripts)* `doctor.py`                      | ✅ YES       |
 | **ADE Pipeline**    | "/ade", "pipeline autônomo" / "fazer tudo", "implementar autônomo" | `orchestrator` via `/ade`                   | ✅ YES       |
 | **Memory Layer**    | "lessons", "gotchas", "memory" / "lições", "aprendemos", "evitar erro" | Consultar `.agent/memory/`                  | ✅ YES       |
-| **Premium Design** | "premium design", "immersive", "awwwards", "gsap", "three.js" / "site premiado", "design de luxo", "animações premium", "interface imersiva", "5 pilares", "experiência imersiva", "design premium" | `frontend-specialist` + `premium-design-orchestrator` | ✅ YES       |
+| **Premium Design** | "premium design", "immersive", "awwwards", "gsap", "three.js", "redesign the site", "looks generic" / "site premiado", "design de luxo", "animações premium", "interface imersiva", "5 pilares", "experiência imersiva", "design premium", "refatore o visual", "tá genérico", "site profissional" | `frontend-specialist` via `/design` (+ `premium-design-orchestrator`, `design-engineering`) | ✅ YES       |
+| **Motion & Craft** | "too much animation", "feels slow", "too static", "polish", "janky animation", "what's this effect called" / "animação demais", "tá estático", "tá travando", "acabamento", "refinar", "parece template", "como chama esse efeito" | `frontend-specialist` + `design-engineering` | ✅ YES       |
 | **Brand Extraction** | "extract identity", "clone design", "analyze reference" / "extrair identidade", "clonar design", "analisar referência", "extrair paleta", "copiar essência" | `brand-identity-extractor` | ✅ YES       |
 | **Monitoring/Incident** | "monitoring", "alert", "down", "incident" / "monitorar", "alerta", "fora do ar", "caiu" | `sre-engineer`                              | ✅ YES       |
 | **API Contract**    | "OpenAPI", "GraphQL schema", "API versioning" / "contrato de API", "versionar API" | `api-designer`                              | ✅ YES       |
@@ -106,7 +107,8 @@ design taste, root-cause hypotheses) skip this pre-check and go straight to agen
 | **Kit Health**  | doctor, diagnóstico, "checar kit", "kit integridade", "saúde do kit", "tudo certo?", "verificar agente" | *(run doctor.py)* |
 | **ADE**         | /ade, "pipeline autônomo", "fazer tudo sozinho", "implementar de forma autônoma", "crie e entregue pronto" | `orchestrator`+`/ade` |
 | **Memory**      | "lições aprendidas", lessons, gotchas, "o que aprendemos", "evitar erro passado" | *.agent/memory/*  |
-| **Premium Design** | gsap, three.js, swup, awwwards, scroll suave, "design premium", "site premiado", "interface imersiva", "animações premium", "5 pilares", "experiência imersiva", "landing page premium", "paleta premium" | `frontend-specialist` + premium skills |
+| **Premium Design** | gsap, three.js, swup, awwwards, scroll suave, "design premium", "site premiado", "interface imersiva", "animações premium", "5 pilares", "experiência imersiva", "landing page premium", "paleta premium", "redesign", "refatore o visual", "tá genérico", "looks generic" | `frontend-specialist` + `/design` workflow |
+| **Motion & Craft** | "animação demais", "tá estático", "acabamento", "parece template", "too much animation", "feels static", "polish", "janky" | `frontend-specialist` + `design-engineering` |
 | **Brand Extraction** | "extrair identidade", "clonar design", "analisar referência", "extrair paleta", "copiar essência", "extract brand", "analyze design" | `brand-identity-extractor` |
 | **Agent Loop**  | "create a loop", "agent loop", "run until", "keep iterating until", "autonomous loop", "crie um loop", "loop autônomo", "rodar sozinho até", "automatizar tarefa repetitiva com verificação" | skill `loop-forge` (Triple Gate first — never activates a loop directly) |
 

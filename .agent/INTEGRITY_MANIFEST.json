@@ -1,5 +1,5 @@
 {
-  "file_count": 54,
+  "file_count": 55,
   "files": {
     ".agent/agents/accessibility-specialist.md": "88efd3f5355e3e463362a2f5741ae9c385e908b92529945af8183a3d20fbd053",
     ".agent/agents/api-designer.md": "1884b8d29fdec2adee8324f187213213489a06d3be864db25b7b212d3f6d0b22",
@@ -11,7 +11,7 @@
     ".agent/agents/devops-engineer.md": "cdbf8249054936f6cac63cb1dfeea8c91f9372fa5cf7c982b61ebb96ac95f182",
     ".agent/agents/documentation-writer.md": "fa681980932c09cee9f805705620b1e8e42c164032e2c93db66b3745f5232c19",
     ".agent/agents/explorer-agent.md": "de6686ef109385ce22d62c8227cf4a4b3f64ccf68b6d17048a83c18f41dc9ec3",
-    ".agent/agents/frontend-specialist.md": "2af153251a23e93e5a266b4f22fd3ce5a0b5dc973784f6f3d2cc6374c3c1a62b",
+    ".agent/agents/frontend-specialist.md": "2420e21085cfb99eacf2441637d65bbec1c7dee2361c67db32978313660be180",
     ".agent/agents/game-developer.md": "0db82df4f79c4453c70428d06330a34aebe973e2835f390e9503a6b4a79bf921",
     ".agent/agents/mobile-developer.md": "9c6ef4bdd72bd67f1376c8b0b696cb6bae6a506b5bfcec8215cf867eeacc7b21",
     ".agent/agents/orchestrator.md": "9ae6129dc4716fabf333e462d6000fe9102594d7bf6d35a01d7e463c03ad6eaf",
@@ -35,6 +35,7 @@
     ".agent/workflows/create.md": "fc26d8f2f83cc6d59fe3924f7dc27c70bc3ae5ccb427642cd106ab1d17571aeb",
     ".agent/workflows/debug.md": "5167d3ceef190f2dccee629b0171049c7fc06f5b33d7c8bae3a5191f89df677e",
     ".agent/workflows/deploy.md": "3f43a7cdb0ce70219a57147208b22af6c3a594fba95f1276bb6501adb4df89a2",
+    ".agent/workflows/design.md": "7a3d9b8d4158b5db90c3bf8def209c3f5f1783d0eeeb02eddda681b9bd15b980",
     ".agent/workflows/enhance.md": "c5f5fa191411ee19b8d2954b3fc721ba6b067974aa76f3a6350f36df0b457128",
     ".agent/workflows/epic-claim.md": "54c908257a1cd78fe9a61c424c8c89dc51b4d34556ff93147ac2f4bf1c0a30dd",
     ".agent/workflows/epic-decompose.md": "84a0993a2ae921af8d0a6137b53b6c4647482d1bd90c3760ed3b3744e337e3e6",
@@ -56,7 +57,7 @@
     ".agent/workflows/test.md": "f38ee2fbf542602dff83cb09f8d60e0714ec3c9ee2c099b05f59501d1d2be81d",
     ".agent/workflows/ui-ux-pro-max.md": "8a4e243c79d47de31359883462c0c2d7444f365151c041b6470629ba0203ba18"
   },
-  "generated_at": "2026-09-25T00:47:51.336826+00:00",
+  "generated_at": "2026-11-26T15:14:15.822124+00:00",
   "watched_dirs": [
     ".agent/rules",
     ".agent/agents",

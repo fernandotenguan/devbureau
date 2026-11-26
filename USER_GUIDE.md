@@ -330,16 +330,14 @@ after I updated the dependencies.
 
 **You say:** The landing page design looks old. I want something more modern.
 
-**You use:** `/enhance [describe the improvement]`
+**You use:** `/design` for the look of a site or landing page, and `/enhance [describe the improvement]` for features and performance.
 
 **Examples:**
 
 ```
-/enhance Make the landing page design more modern. Add:
-- Smooth animations
-- Modern color palette (blue + white + orange)
-- Cards with shadows
-- Larger fonts in titles
+/design Analyze the whole landing page before changing any code.
+It works, but it looks static and generic. I want a premium experience
+with award-level art direction, without filling the page with animations.
 ```
 
 or
@@ -538,11 +536,14 @@ Beyond quick commands, you can activate a specific specialist by writing `@name`
 | `diagnostics`    | Same as above                              |
 | `everything ok?` | Check integrity                            |
 
-#### Premium Design Command
+#### Design Commands
 
 | Command          | What it does                   | Time      |
 | ---------------- | ------------------------------ | --------- |
+| `/design`        | Creates or redoes a site's look at studio level: art direction built for your niche, motion only where it earns its place, a test with real-world content and a final review | An afternoon to a day |
 | `/ui-ux-pro-max` | 50 premium visual styles ready | 2-3 hours |
+
+**How `/design` works with you:** it stops twice. First, before any code, it shows a visual direction proposal (a one-sentence concept, palette, fonts, real reference sites and the exact list of what will move on the page) with one recommended option and two alternatives. You pick. Then, at the end, it shows the result with screenshots and a score on the same four criteria Awwwards juries use (design, usability, creativity and content). Corrections you make become rules in the project's `DESIGN.md`, so the agent doesn't repeat the same mistake next time.
 
 ---
 

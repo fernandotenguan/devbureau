@@ -6,10 +6,10 @@
 > without needing to know how to code. Works across Claude Code, Cursor, Codex CLI, OpenCode,
 > GitHub Copilot, Antigravity, Windsurf, Cline, Roo Code, and Zed.
 
-[![Kit Version](https://img.shields.io/badge/DevBureau-v3.42.0-blue)](https://github.com/fernandotenguan/devbureau)
+[![Kit Version](https://img.shields.io/badge/DevBureau-v3.43.0-blue)](https://github.com/fernandotenguan/devbureau)
 [![Agents](https://img.shields.io/badge/Agents-23-green)](https://github.com/fernandotenguan/devbureau)
-[![Skills](https://img.shields.io/badge/Skills-78-orange)](https://github.com/fernandotenguan/devbureau)
-[![Workflows](https://img.shields.io/badge/Workflows-29-red)](https://github.com/fernandotenguan/devbureau)
+[![Skills](https://img.shields.io/badge/Skills-79-orange)](https://github.com/fernandotenguan/devbureau)
+[![Workflows](https://img.shields.io/badge/Workflows-30-red)](https://github.com/fernandotenguan/devbureau)
 [![Tests](https://img.shields.io/badge/Tests-Automated-brightgreen)](https://github.com/fernandotenguan/devbureau)
 
 > Badge links assume the repo is published as `fernandotenguan/devbureau`. Update them if the final published path differs.
@@ -84,7 +84,7 @@ The most powerful mode. You describe a feature, the kit plans it, shows you the 
 python .agent/scripts/doctor.py
 ```
 
-Validates all 23 agents, 78 skills, 29 workflows, and master scripts in seconds.
+Validates all 23 agents, 79 skills, 30 workflows, and master scripts in seconds.
 
 ### 🔒 Automated Pre-Commit Guard
 
@@ -394,6 +394,7 @@ In the Copilot chat panel, type any slash command:
 | `/deploy`        | Pre-flight checks + guided deployment                 |
 | `/preview`       | Start local dev server                                |
 | `/status`        | Check project progress                                |
+| `/design`        | Create or elevate a site to a professional, non-generic standard: niche art direction, purposeful motion, stress test, review (2 approval checkpoints) |
 | `/ui-ux-pro-max` | Premium UI/UX design in 50 styles                     |
 | `/clean`         | **Auto-fix & optimize** code (selective path support) |
 | `/orchestrate`   | Coordinate multiple agents for complex tasks          |
@@ -487,8 +488,8 @@ Both diagrams are editable `.drawio` XML (embedded in the `.png` itself) — see
 project-root/
 ├── .agent/
 │   ├── agents/          # 23 specialist AI personas
-│   ├── skills/          # 76 knowledge modules
-│   ├── workflows/       # 29 slash-command procedures
+│   ├── skills/          # 79 knowledge modules
+│   ├── workflows/       # 30 slash-command procedures
 │   ├── scripts/         # master validation scripts
 │   │   ├── doctor.py          # kit health check
 │   │   ├── checklist.py       # priority-based audit

@@ -6,6 +6,13 @@ What changes for you in each version, in plain language. `npx devbureau update` 
 
 ---
 
+### [3.43.0] - 2026-11-26
+- **New `/design` command for sites that don't look AI-made:** it creates a site or upgrades an existing one following a studio-style process. Before any code, it shows a visual direction built for your niche (concept, palette, fonts, real reference sites and the exact list of what will move) with one recommended option and two alternatives. At the end, it shows screenshots and a score on the four criteria Awwwards juries use. Only two stops for your approval.
+- **Motion with purpose, not motion everywhere:** the kit no longer requires animations on every section or heavy effects on every site. Each animation has to justify itself (how often people see it and what it's for), and the budget goes to one or two moments visitors remember. Smooth scrolling, 3D and page transitions are used only when the concept calls for them, so sites also stay lighter and faster.
+- **Direction by niche:** a law firm, a restaurant and a game studio now get different compositions, typography and motion personalities, plus a list of each niche's clichés to avoid.
+- **Tested with real content:** before delivery, the design is checked against long names, translated labels, empty lists and huge numbers, which is what usually breaks a layout once real customers use it.
+- **The kit learns your taste:** design corrections you make become rules in the project's `DESIGN.md`, with the reason, so the next session doesn't repeat the mistake. Nothing is written without your approval.
+
 ### [3.42.0] - 2026-09-24
 - **Safeguards on Mac and Linux:** the automatic checks now work on all three systems. On Mac they used to be off without any warning. Installing also works now on Windows with the default Python install.
 - **Refreshed user guide:** updated installation, a section on what the kit guards on its own and another on updating or removing it. The guide now ships in the package and is linked at the top of the README.
