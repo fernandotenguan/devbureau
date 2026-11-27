@@ -13,7 +13,7 @@ $ARGUMENTS
 Produce sites that look made by a specialist studio for **this** niche, not by an AI. The pipeline separates the decisions that make design generic (picking by habit, animating by default, shipping demo data) from the ones that make it memorable (a concept, one or two signature moments, invisible details done right).
 
 **Agent:** `frontend-specialist` (with `mobile-developer` if the deliverable is a native app).
-**Skills loaded per stage** (selective reading, never whole folders): `design-engineering` (craft bar for every stage), `premium-design-orchestrator` (niche, palette, typography, art direction), `frontend-design` (layout, color, typography, UX psychology), `premium-tech-stack` (only when the brief justifies GSAP/smooth scroll/page transitions/video/WebGL), `brand-identity-extractor` (when there is a reference URL or image), `accessibility-standards`, `web-design-guidelines`.
+**Skills loaded per stage** (selective reading, never whole folders): `design-engineering` (craft bar for every stage), `premium-design-orchestrator` (niche, palette, typography, art direction), `frontend-design` (layout, color, typography, UX psychology), `premium-tech-stack` (only when the brief justifies GSAP/smooth scroll/page transitions/video/WebGL), `brand-identity-extractor` (when there is a reference URL or image), `ai-image-generator` (imagery when the client has none), `accessibility-standards`, `web-design-guidelines`.
 
 **Two modes:**
 
@@ -45,7 +45,11 @@ Produce sites that look made by a specialist studio for **this** niche, not by a
 
 If a reference URL/image is given → `brand-identity-extractor` first.
 
+**Reference study (both modes, mandatory):** open 3 real award-level sites for this niche (browser tooling when available, otherwise fetch + screenshots) found through the categories in `premium-design-orchestrator/design-references.md`. For each, write one line per axis: structural idea (how the whole page is organized), signature moment, type treatment, imagery. Cite only what you actually opened. These 3 sites are the bar Stage 6 scores against; citing a category without opening anything does not count.
+
 ## Stage 2 — Art direction → ① CHECKPOINT: Direction Brief
+
+**Ambition gate.** Removing AI slop (excess motion, glow, template sections) makes a page clean, not memorable. Restraint frames a bold idea; it is never the idea. The recommended direction must have a **structural idea**: a rule that organizes the whole page around the concept (scroll turns the crown and the page moves through one day; the menu is the table; the portfolio is an index you read like a book). A split hero followed by heading + grid sections is the template skeleton and needs an explicit reason to be chosen. Test: a juror can describe the site in one sentence that fits no other site. At least one alternative must break the page skeleton (radical), even when it is not recommended.
 
 Build the direction from the niche (`premium-design-orchestrator/niche-art-direction.md`, one row), the palette and typography libraries (the niche's section only), and real references (`premium-design-orchestrator/design-references.md` by category; cite real sites, never invent URLs). When the brand fixes nothing, generate the alternatives with the frontend agent's "Draw, don't pick" rule instead of your favorites.
 
@@ -61,12 +65,14 @@ Present ONE message and stop:
 | | ★ Recommended | Alternative B | Alternative C |
 |---|---|---|---|
 | Concept | | | |
+| Structural idea (whole page) | | | |
+| Imagery (source + art direction) | | | |
 | Palette (hex + role) | | | |
 | Typography (display / body) | | | |
 | Composition | | | |
 | Signature moment(s) | | | |
 | Motion budget | Low / Medium / High | | |
-| Real references | | | |
+| Real references (opened in Stage 1) | | | |
 
 **Motion plan** (recommended direction) — every animation that will exist:
 | Element | Trigger | Frequency | Purpose | Tool | Curve / duration |
@@ -89,7 +95,9 @@ Create or update `DESIGN.md` at the project root (sections: Direction · Surface
 - Motion tokens: `--ease-out`, `--ease-in-out`, `--ease-drawer`, duration scale.
 If the project's CLAUDE.md/AGENTS.md doesn't point to DESIGN.md, propose the line `Before building or changing UI, read DESIGN.md.`
 
-Direction still uncertain on a key piece (usually the hero)? Run `design-engineering/prototype-variants.md` and let the user pick before building the rest.
+**Imagery.** Imagery is half of Content and most of first impression; an image-less site caps around 7/10 however good the code. In order: the client's real photos/video → generated imagery from the brief (`ai-image-generator`: prompts carry the palette hex values, light, lens, material and crop from the brief; test mode first) → code-made imagery (WebGL/3D, canvas) when the concept is the object itself. Stock photography never. Generated images are labeled as such in the review.
+
+**Hero variants (NEW mode: mandatory; ELEVATE: when the hero changes).** Build 2-3 genuinely different heroes from the brief's directions with `design-engineering/prototype-variants.md` and let the user pick before building the rest. A text-only pick is not enough for a site meant to impress.
 
 ## Stage 4 — Build (static first, motion last)
 
@@ -105,10 +113,11 @@ Direction still uncertain on a key piece (usually the hero)? Run `design-enginee
 - Accessibility: reduced motion (gentler, not zero), keyboard and visible focus, contrast, semantic landmarks, alt text.
 - `web-design-guidelines` audit; `python .agent/scripts/checklist.py . --selective --change-type style --files <changed files, comma-separated>`.
 - Visual check in a browser at 375 / 768 / 1440 when browser tooling is available.
+- **Critique rounds (2-3):** screenshot → compare side by side with the 3 references from Stage 1 → list what makes yours weaker (composition, type, imagery, the signature moment) → fix → screenshot again. Stop when a round finds nothing structural, not when the rules pass.
 
 ## Stage 6 — Review → ② CHECKPOINT
 
-Self-review honestly, then present:
+Self-review honestly, then present. **Scores are calibrated against the Stage 1 references, not against rule compliance**: a rule-clean page with a template skeleton is a 5. Any criterion scored 8+ names the reference it matches or beats and why; no reference, no 8.
 
 ```markdown
 ## Design Review — [Project]
@@ -147,6 +156,8 @@ Apply `design-engineering/taste-memory.md`: collect every correction the user ma
 ## Never
 
 - Code before Checkpoint ①.
+- Recommending the template skeleton (split hero + heading/grid sections) without a structural idea; treating restraint as the concept.
+- Citing reference categories without opening real sites; self-scoring from rule compliance.
 - Scroll reveals on every section, `ease-in` on UI, motion not in the approved plan.
 - Premium-stack libraries "because premium sites have them".
 - Invented copy, metrics, testimonials or URLs.

@@ -35,7 +35,7 @@
     ".agent/workflows/create.md": "fc26d8f2f83cc6d59fe3924f7dc27c70bc3ae5ccb427642cd106ab1d17571aeb",
     ".agent/workflows/debug.md": "5167d3ceef190f2dccee629b0171049c7fc06f5b33d7c8bae3a5191f89df677e",
     ".agent/workflows/deploy.md": "3f43a7cdb0ce70219a57147208b22af6c3a594fba95f1276bb6501adb4df89a2",
-    ".agent/workflows/design.md": "7a3d9b8d4158b5db90c3bf8def209c3f5f1783d0eeeb02eddda681b9bd15b980",
+    ".agent/workflows/design.md": "e92c147bb493a3f3103015e56525896b228d67f62140a2ca690dd7820abd769c",
     ".agent/workflows/enhance.md": "c5f5fa191411ee19b8d2954b3fc721ba6b067974aa76f3a6350f36df0b457128",
     ".agent/workflows/epic-claim.md": "54c908257a1cd78fe9a61c424c8c89dc51b4d34556ff93147ac2f4bf1c0a30dd",
     ".agent/workflows/epic-decompose.md": "84a0993a2ae921af8d0a6137b53b6c4647482d1bd90c3760ed3b3744e337e3e6",
@@ -57,7 +57,7 @@
     ".agent/workflows/test.md": "f38ee2fbf542602dff83cb09f8d60e0714ec3c9ee2c099b05f59501d1d2be81d",
     ".agent/workflows/ui-ux-pro-max.md": "8a4e243c79d47de31359883462c0c2d7444f365151c041b6470629ba0203ba18"
   },
-  "generated_at": "2026-11-26T15:14:15.822124+00:00",
+  "generated_at": "2026-11-27T02:15:21.753819+00:00",
   "watched_dirs": [
     ".agent/rules",
     ".agent/agents",

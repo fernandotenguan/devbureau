@@ -18,7 +18,7 @@ Agents confuse **more** with **premium**. Left alone they fade every section in 
 
 1. **Taste is trained, not innate.** Decide by reasons you can state (frequency, purpose, hierarchy), never by "it looks cool".
 2. **Unseen details compound.** Correct `transform-origin`, press feedback, tabular numbers, a curve with punch: nobody notices one, everybody feels all of them.
-3. **Restraint is the signature.** Motion budget goes to one or two moments the visitor remembers, not spread thin across the page.
+3. **Restraint frames the bold idea; it is not the idea.** Motion budget goes to one or two moments the visitor remembers, not spread thin across the page. A page that is only restrained, on a template skeleton, reads as "common" (see the second pressure scenario).
 
 ## Selective Reading (load only what the task needs)
 
@@ -38,7 +38,7 @@ Related skills (do not duplicate them): `frontend-design` (layout, color, typogr
 
 ## The core decision (memorize this, details in motion-decisions.md)
 
-```
+```text
 1. Should it animate?   Frequency: 100+/day or keyboard-triggered → NO. Tens/day → near-imperceptible or nothing.
                         Occasional → standard. Rare/first-time → delight budget.
 2. Why?                 Name it: feedback · spatial consistency · state indication · preventing a jarring change
@@ -92,3 +92,13 @@ When the result depends on feel (a crossfade, a spring's bounce, a stagger readi
 ## Pressure scenario (writing-skills RED evidence)
 
 Observed before this skill existed: the kit itself instructed "STATIC DESIGN IS FAILURE", "all sections must have scroll-triggered entrance animations", "leaving = ease-in", and "every premium site MUST contain the 5 Pillars" (GSAP, smooth scroll, page transitions, video, Three.js). An agent following those rules on a landing-page refactor produces exactly the over-animated, template-feeling result the user asked to avoid ("sem simplesmente encher a página de animações"). The gate, the marketing/product split and the "Never ship" table above target those rationalizations directly.
+
+**Second scenario (first GREEN run, 2026-11-26):** with this skill applied, `/design` built a fictional watchmaker landing page. It was rule-clean: low motion budget, one accent, live dial, stress-tested. The agent self-scored 8/8/8/5; the user judged it "muito comum", a 5. The causes were:
+
+- a split hero followed by heading + grid sections (the template skeleton);
+- no real imagery;
+- the safest direction recommended;
+- reference categories cited without opening any site;
+- one visual check.
+
+Over-correcting slop into timidity is the second failure mode. `/design` now carries an ambition gate (structural idea + one radical alternative), a mandatory reference study, an imagery stage, critique rounds and scores calibrated against real references.

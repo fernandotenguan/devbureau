@@ -35,5 +35,6 @@
 
 - **O layout segue o conteúdo, não o hábito.** Um split 50/50 executado com tipografia excepcional é válido quando o conteúdo pede; um 90/10 forçado sem motivo é tão genérico quanto um template. O que reprova é a escolha por hábito.
 - **Um conceito, um ou dois momentos-assinatura.** Se tudo é especial, nada é.
+- **Contenção não é conceito.** O "Movimento (orçamento)" acima diz quanto se move, não qual é a ideia. Toda direção precisa de uma ideia estrutural que organize a página inteira (ex.: na relojoaria, rolar é girar a coroa e a página atravessa um dia; na gastronomia, o cardápio é a mesa posta). Hero dividido seguido de seções com título e grade é o esqueleto de template: só com motivo explícito.
 - **Legibilidade nunca é sacrificada** (contraste AA, medida de linha, hierarquia clara). Ousadia vem de escala, ritmo, corte de imagem e tipografia, não de dificultar a leitura.
 - **Copy do cliente entra literal.** Sem texto inventado nem métricas inventadas.

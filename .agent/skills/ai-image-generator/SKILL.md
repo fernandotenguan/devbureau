@@ -22,16 +22,23 @@ Image generation costs money and time. In order:
 
 ## Provider
 
-Uses [OpenRouter](https://openrouter.ai) as the model gateway (one API key, many image
-models) — the same choice opensquad made, since it avoids locking the skill to one AI
-vendor. Requires `OPENROUTER_API_KEY` in the environment or a local `.env` file.
+Two providers, picked by which key exists (environment or a local `.env`, which is git-ignored):
+
+| Key | Provider | Notes |
+|---|---|---|
+| `GEMINI_API_KEY` | Google Gemini API directly | Key from Google AI Studio. Image models may require billing on the Google project; check before promising "free". |
+| `OPENROUTER_API_KEY` | [OpenRouter](https://openrouter.ai) gateway (one key, many vendors) | The original opensquad choice. |
+
+With both set, Gemini wins; force one with `--provider gemini|openrouter`. Model ids change often: run `--list-models` to see the Gemini image models the key can use, and pass `--model <id>` to override. `--aspect 16:9` (or `3:4`, `1:1`…) sets the frame, per item via `"aspect"` in a batch.
 
 ## Modes
 
-| Mode | Model | Cost (approx.) | When |
+| Mode | OpenRouter model | Gemini model | When |
 |---|---|---|---|
-| `test` (default) | `sourceful/riverflow-v2-fast` | very low | Iterating on composition/layout — not for final output |
-| `production` | `google/gemini-3.1-flash-image-preview` | higher | Only after the user approved the concept in test mode |
+| `test` (default) | `sourceful/riverflow-v2-fast` | `gemini-2.5-flash-image` | Iterating on composition/layout — not for final output |
+| `production` | `google/gemini-3.1-flash-image-preview` | `gemini-2.5-flash-image` (override with a newer id from `--list-models`) | Only after the user approved the concept in test mode |
+
+**Web design use (`/design`):** generate imagery only after the Direction Brief fixes the art direction. Write prompts from the brief (palette hex values, light, lens, material, crop), never generic ("luxury watch, 4K").
 
 **Always generate in `test` mode first.** Switch to `production` only for the approved
 final deliverable.
@@ -72,7 +79,7 @@ python .agent/skills/ai-image-generator/scripts/generate_image.py \
 
 ## Error handling
 
-- Missing `OPENROUTER_API_KEY` → the script exits with a clear message; set it in `.env`.
+- Missing key → the script exits with a clear message; the user sets `GEMINI_API_KEY` or `OPENROUTER_API_KEY` in `.env` (never type a key for them).
 - API error → script prints the error code/body and exits non-zero — surface this to the
   user rather than retrying silently.
 - Batch mode reports a success/failure count per item; a partial batch is not "done".
