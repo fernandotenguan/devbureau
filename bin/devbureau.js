@@ -265,6 +265,22 @@ function copyMcpConfigIfAbsent(targetDir) {
     );
 }
 
+// Kit scripts (e.g. ai-image-generator) read API keys from a local .env, so the
+// project must never commit it. Append-only: existing .gitignore lines are kept.
+function ensureEnvIgnored(targetDir) {
+    const gitignorePath = path.join(targetDir, ".gitignore");
+    const current = fs.existsSync(gitignorePath)
+        ? fs.readFileSync(gitignorePath, "utf8")
+        : "";
+    if (/^\/?\.env\s*$/m.test(current)) return;
+    const separator = current && !current.endsWith("\n") ? "\n" : "";
+    fs.writeFileSync(
+        gitignorePath,
+        `${current}${separator}\n# Local secrets read by DevBureau scripts (never commit)\n.env\n`,
+    );
+    console.log("✔ Added .env to .gitignore (API keys stay out of git)");
+}
+
 function runPythonScript(pythonCmd, targetDir, relativeScriptPath, extraArgs) {
     const scriptPath = path.join(targetDir, relativeScriptPath);
     // Bare `py` follows the scripts' `#!/usr/bin/env python3` line to the
@@ -361,6 +377,7 @@ async function init(args) {
     console.log(`✔ Copied .agent/ to ${agentDir}`);
 
     copyMcpConfigIfAbsent(targetDir);
+    ensureEnvIgnored(targetDir);
 
     const doctorOk = runPythonScript(
         pythonCmd,

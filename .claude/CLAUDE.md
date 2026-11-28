@@ -68,8 +68,8 @@ Agent activated → Check frontmatter "skills:" → Read SKILL.md (INDEX) → Re
 | **SURVEY/INTEL** | "analyze", "list files", "overview" / "analise", "listar", "visão geral"                  | TIER 0 + Explorer              | Session Intel (No File)           |
 | **SIMPLE CODE**  | "fix", "add", "change" / "corrija", "adicione", "mude"                                    | TIER 0 + TIER 1 (lite)         | Inline Edit                       |
 | **COMPLEX CODE** | "build", "create", "implement", "refactor" / "construa", "crie", "implemente", "refatore" | TIER 0 + TIER 1 (full) + Agent | **{task-slug}.md Required**       |
-| **DESIGN/UI**    | "design", "UI", "page", "dashboard" / "visual", "tela", "página", "interface"             | TIER 0 + TIER 1 + Agent        | **{task-slug}.md Required**       |
-| **SLASH CMD**    | /create, /orchestrate, /debug, /build-saas, /ade                                          | Command-specific flow          | Variable                          |
+| **DESIGN/UI**    | "design", "UI", "page", "dashboard" / "visual", "tela", "página", "interface"             | TIER 0 + TIER 1 + Agent        | **{task-slug}.md Required** · site/landing page → `/design` |
+| **SLASH CMD**    | /create, /design, /orchestrate, /debug, /build-saas, /ade                                          | Command-specific flow          | Variable                          |
 | **KIT HEALTH**   | "doctor", "diagnóstico", "kit integridade", "checar kit"                                  | TIER 0 + Scripts               | `python .agent/scripts/doctor.py` |
 | **ADE PIPELINE** | /ade, "pipeline autônomo", "autonomous"                                                   | TIER 0 + orchestrator + /ade   | ADE Workflow                      |
 | **LOOP REQUEST** | "create a loop", "agent loop", "run until" / "crie um loop", "loop autônomo", "rodar sozinho até" | TIER 0 + skill `loop-forge`    | Triple Gate → spec `<nome>-loop.md` (nunca aciona direto) |
@@ -461,7 +461,7 @@ Tabela de comandos por estágio: `reference/OPERATIONS_DETAIL.md` ("Final Checkl
 ## 📁 QUICK REFERENCE
 
 - **Paths**: ver "System Map Read" acima. Listas completas de agents/skills/scripts: `reference/OPERATIONS_DETAIL.md` ("Quick Reference") e `.agent/ARCHITECTURE.md`.
-- **Workflows-chave**: `/ade` (**ADE Pipeline Autônomo**: req → spec → impl → qa → memory), `/build-saas` (SaaS completo em 7 etapas), `/squad` (equipes reutilizáveis por processo, `squads/`), `/epic-claim`/`/epic-sync`/etc. (coordenação opcional via GitHub Issues para `/squad`/`/ade` entre sessões, ver `github_coordination.py`), `/plan`, `/debug`, `/deploy`, `/orchestrate`, `/brainstorm`, `/enhance`.
+- **Workflows-chave**: `/ade` (**ADE Pipeline Autônomo**: req → spec → impl → qa → memory), `/build-saas` (SaaS completo em 7 etapas), `/squad` (equipes reutilizáveis por processo, `squads/`), `/epic-claim`/`/epic-sync`/etc. (coordenação opcional via GitHub Issues para `/squad`/`/ade` entre sessões, ver `github_coordination.py`), `/design` (site/landing page de nível premiado: direção por nicho, ideia estrutural, 2 checkpoints), `/plan`, `/debug`, `/deploy`, `/orchestrate`, `/brainstorm`, `/enhance`.
 - **Memory Layer** (`.agent/memory/`): `lessons.md` (padrões que funcionaram), `gotchas.md` (erros a evitar), `question-preferences.md` (perguntas do Socratic Gate suprimidas/sempre-fazer), `gate-telemetry.md` (uma linha por disparo do Gate: a pergunta valeu? a suposição estava certa?), `routing-telemetry.md` (uma linha por roteamento COMPLEX CODE/DESIGN: o agente escolhido foi o certo?). Consulte no início de tasks complexas. Ambos `lessons.md` e `gotchas.md` aceitam um campo opcional `Última recuperação:` por entrada — `python .agent/scripts/memory_recall.py recall <termo>` busca por gatilho, `stale` lista entradas nunca recuperadas.
 
 ---

@@ -29,7 +29,9 @@ Two providers, picked by which key exists (environment or a local `.env`, which 
 | `GEMINI_API_KEY` | Google Gemini API directly | Key from Google AI Studio. Image models may require billing on the Google project; check before promising "free". |
 | `OPENROUTER_API_KEY` | [OpenRouter](https://openrouter.ai) gateway (one key, many vendors) | The original opensquad choice. |
 
-With both set, Gemini wins; force one with `--provider gemini|openrouter`. Model ids change often: run `--list-models` to see the Gemini image models the key can use, and pass `--model <id>` to override. `--aspect 16:9` (or `3:4`, `1:1`…) sets the frame, per item via `"aspect"` in a batch.
+**No key, but a Google AI Pro / Gemini subscription (Flow, Gemini app)?** Those plans have no API, so generate by hand: `--batch batch.json --emit-prompts assets/IMAGE-PROMPTS.md` writes one block per image (target file, aspect ratio, prompt) for the user to paste into Flow or the Gemini app and save at the given path. The page references those paths and shows a designed placeholder until each file exists. Never drive the user's account in a browser to do this for them.
+
+With both keys set, Gemini wins; force one with `--provider gemini|openrouter`. Model ids change often: run `--list-models` to see the Gemini image models the key can use, and pass `--model <id>` to override. `--aspect 16:9` (or `3:4`, `1:1`…) sets the frame, per item via `"aspect"` in a batch.
 
 ## Modes
 

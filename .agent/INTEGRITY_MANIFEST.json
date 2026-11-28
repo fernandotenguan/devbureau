@@ -24,7 +24,7 @@
     ".agent/agents/seo-specialist.md": "38156b1b71a119aad9271f679ae16c6ede3bd33bc7ae9c8989b0c3afd6bfaf42",
     ".agent/agents/sre-engineer.md": "799b2a516a423e1ec194920576b0590d8c64423c46fee6a7012b42a296ff7927",
     ".agent/agents/test-engineer.md": "830dae38397d193f753ca4bd570a0332afed39649e80cfba6cf1721ac7fe44c6",
-    ".agent/rules/DEVBUREAU.md": "f9fb6f1d728e138d8fbc2d17306e3791085e9319bdcde350bc2b0afe4b453fde",
+    ".agent/rules/DEVBUREAU.md": "7aad122057e94ac1f9f82108ea6e44010436b85203cdef571fcc37b4d31c1a40",
     ".agent/rules/reference/OPERATIONS_DETAIL.md": "dc7f3f3733ce005e3cc57097d4cc4c2e922c68bc5a95a413eb56762d647c3e98",
     ".agent/workflows/ade.md": "6a0c4b7d8469381caab5f7e747c671bf44c3d4cc0172620c500d00225e3552ed",
     ".agent/workflows/audit.md": "9fc176bf4f09a69884c2fff9acb2fd0fdffc0e72543277ee45c886e783ac81f5",
@@ -35,7 +35,7 @@
     ".agent/workflows/create.md": "fc26d8f2f83cc6d59fe3924f7dc27c70bc3ae5ccb427642cd106ab1d17571aeb",
     ".agent/workflows/debug.md": "5167d3ceef190f2dccee629b0171049c7fc06f5b33d7c8bae3a5191f89df677e",
     ".agent/workflows/deploy.md": "3f43a7cdb0ce70219a57147208b22af6c3a594fba95f1276bb6501adb4df89a2",
-    ".agent/workflows/design.md": "e92c147bb493a3f3103015e56525896b228d67f62140a2ca690dd7820abd769c",
+    ".agent/workflows/design.md": "9e1437dc65f52468d5ee8e08b052e3f0e2ead9ad5c16bed0fee25528dad17fb8",
     ".agent/workflows/enhance.md": "c5f5fa191411ee19b8d2954b3fc721ba6b067974aa76f3a6350f36df0b457128",
     ".agent/workflows/epic-claim.md": "54c908257a1cd78fe9a61c424c8c89dc51b4d34556ff93147ac2f4bf1c0a30dd",
     ".agent/workflows/epic-decompose.md": "84a0993a2ae921af8d0a6137b53b6c4647482d1bd90c3760ed3b3744e337e3e6",
@@ -57,7 +57,7 @@
     ".agent/workflows/test.md": "f38ee2fbf542602dff83cb09f8d60e0714ec3c9ee2c099b05f59501d1d2be81d",
     ".agent/workflows/ui-ux-pro-max.md": "8a4e243c79d47de31359883462c0c2d7444f365151c041b6470629ba0203ba18"
   },
-  "generated_at": "2026-11-27T02:15:21.753819+00:00",
+  "generated_at": "2026-11-28T00:44:57.899846+00:00",
   "watched_dirs": [
     ".agent/rules",
     ".agent/agents",

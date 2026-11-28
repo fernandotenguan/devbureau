@@ -5,6 +5,7 @@ Usage:
     python generate_image.py --prompt "..." --output out.jpg --reference logo.png --mode production
     python generate_image.py --batch batch.json --mode production --aspect 16:9
     python generate_image.py --list-models          # Gemini image models this key can use
+    python generate_image.py --batch batch.json --emit-prompts assets/IMAGE-PROMPTS.md   # no key: Flow / Gemini app
 Provider: GEMINI_API_KEY -> Gemini API; otherwise OPENROUTER_API_KEY -> OpenRouter.
 Force one with --provider gemini|openrouter. Keys come from the environment or a local .env.
 """
@@ -130,6 +131,24 @@ def generate_one(provider: str, key: str, model: str, item: dict, aspect: str | 
     return True
 
 
+def emit_prompt_pack(items: list[dict], out_file: str) -> int:
+    """No API key (e.g. a Google AI Pro plan used in Flow or the Gemini app): write the prompts for manual generation."""
+    lines = [
+        "# Image prompts (manual generation)",
+        "",
+        "Paste each prompt into Google Flow or the Gemini app, download the result and save it",
+        "at the path shown, relative to this project's root. The page shows a placeholder until the file exists.",
+        "",
+    ]
+    for n, item in enumerate(items, 1):
+        lines += [f"## {n}. `{item['output']}`", "", f"**Aspect ratio:** {item.get('aspect', 'free')}", "", "```text", item["prompt"], "```", ""]
+    out_path = Path(out_file)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Prompt pack written: {out_file} ({len(items)} images)")
+    return 0
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--prompt")
@@ -141,11 +160,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", help="Override the model id for the chosen provider")
     parser.add_argument("--aspect", help="Aspect ratio, e.g. 16:9, 3:4, 1:1")
     parser.add_argument("--list-models", action="store_true", help="List Gemini image models and exit")
+    parser.add_argument("--emit-prompts", metavar="FILE", help="With --batch: write a Markdown prompt pack for manual generation (Flow, Gemini app); no API call, no key")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    if args.emit_prompts:
+        if not args.batch:
+            print("ERROR: --emit-prompts needs --batch", file=sys.stderr)
+            return 1
+        return emit_prompt_pack(json.loads(Path(args.batch).read_text(encoding="utf-8")), args.emit_prompts)
     load_env_file()
     try:
         provider, key = pick_provider("gemini" if args.list_models else args.provider)
