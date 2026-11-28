@@ -20,6 +20,15 @@ if sys.platform == "win32":
 CODE_EXTENSIONS = {".py", ".ts", ".tsx", ".js", ".jsx", ".css", ".scss"}
 
 
+def restore_if_truncated(path: Path, original: bytes) -> bool:
+    """A formatter killed mid-write can leave the file empty: put the original back."""
+    if original and path.exists() and path.stat().st_size == 0:
+        path.write_bytes(original)
+        print(f"[auto_fix_on_edit] formatter left {path.name} empty; original content restored", file=sys.stderr)
+        return True
+    return False
+
+
 def main() -> None:
     try:
         payload = json.loads(sys.stdin.read())
@@ -52,6 +61,7 @@ def main() -> None:
     if not auto_fixer.exists():
         sys.exit(0)
 
+    original = path.read_bytes()
     try:
         subprocess.run(
             [sys.executable, str(auto_fixer), str(file_path)],
@@ -60,6 +70,7 @@ def main() -> None:
         )
     except Exception:
         pass
+    restore_if_truncated(path, original)
 
     sys.exit(0)
 

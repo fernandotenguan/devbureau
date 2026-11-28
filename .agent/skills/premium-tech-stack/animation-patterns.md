@@ -1,6 +1,25 @@
 # Padrões de Animação Premium
 
 > Catálogo de padrões de código para GSAP, Swup e Three.js extraídos de sites premiados.
+>
+> **Antes de copiar qualquer receita:** ela precisa estar no plano de movimento aprovado (`/design`, estágio 2) e passar pelo gate de frequência e propósito de `design-engineering/motion-decisions.md`. "Reveal on Scroll" é para o hero ou para o único momento narrativo, nunca para todas as seções.
+
+## Envelope obrigatório: movimento reduzido
+
+Toda receita abaixo roda dentro deste envelope. Com `prefers-reduced-motion: reduce`, o conteúdo aparece direto (ou só com opacidade), sem deslocamento, parallax, scroll suave ou 3D em movimento.
+
+```javascript
+const mm = gsap.matchMedia();
+
+mm.add("(prefers-reduced-motion: no-preference)", () => {
+  // receitas com movimento aqui (ScrollTrigger, SplitText, Lenis, parallax...)
+  return () => { /* cleanup automático pelo matchMedia */ };
+});
+
+mm.add("(prefers-reduced-motion: reduce)", () => {
+  gsap.set(".reveal-element", { opacity: 1, y: 0, clearProps: "transform" });
+});
+```
 
 ---
 

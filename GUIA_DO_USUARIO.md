@@ -330,16 +330,14 @@ depois que atualizei as dependências.
 
 **Você diz:** O design da landing page ficou velho. Quero algo mais moderno.
 
-**Você usa:** `/enhance [descreva a melhoria]`
+**Você usa:** `/design` para o visual de um site ou landing page, e `/enhance [descreva a melhoria]` para funcionalidades e performance.
 
 **Exemplos:**
 
 ```
-/enhance Deixe o design da landing page mais moderno. Adicione:
-- Animações suaves
-- Paleta de cores mais moderna (azul + branco + laranja)
-- Cards com sombra
-- Fonte maior nos títulos
+/design Analise toda a landing page antes de mudar qualquer código.
+Hoje ela funciona, mas está estática e genérica. Quero uma experiência
+premium, com direção visual de site premiado, sem encher a página de animações.
 ```
 
 ou
@@ -538,11 +536,14 @@ Além dos comandos rápidos, você pode ativar um especialista específico escre
 | `diagnóstico` | Mesmo que acima                               |
 | `tudo certo?` | Verifica integridade                          |
 
-#### Comando Premium Design
+#### Comandos de Design
 
 | Comando          | O que faz                          | Tempo     |
 | ---------------- | ---------------------------------- | --------- |
+| `/design`        | Cria ou refaz o visual de um site com nível de estúdio: direção de arte pensada para o seu nicho, movimento só onde faz sentido, teste com conteúdo real e revisão final | 1 tarde a 1 dia |
 | `/ui-ux-pro-max` | 50 estilos visuais premium prontos | 2-3 horas |
+
+**Como o `/design` trabalha com você:** ele para duas vezes. Primeiro, antes de qualquer código, mostra uma proposta de direção visual (conceito em uma frase, paleta, fontes, referências de sites reais e a lista exata do que vai se mover na página) com uma opção recomendada e duas alternativas. Você escolhe. Depois, no fim, mostra o resultado com prints e uma avaliação nos mesmos quatro critérios que os jurados do Awwwards usam (design, usabilidade, criatividade e conteúdo). As correções que você fizer viram regras num arquivo `DESIGN.md` do projeto, para o agente não repetir o mesmo erro na próxima vez.
 
 ---
 

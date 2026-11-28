@@ -167,3 +167,13 @@ Confiança usa a mesma escala de `.agent/skills/confidence-scale/SKILL.md`: 🟢
 **Solução:** `.agent/.npmignore` (o npm respeita `.npmignore` dentro de um diretório de `files`) e um único `isKitOnlyPath()` em `bin/devbureau.js` para `init` e `update` (commit `b34ce4c`).
 **Prevenção:** Antes de publicar, rode `npm pack --dry-run --json` e compare com `git ls-files`: todo arquivo empacotado precisa estar versionado. Arquivo privado novo em `.agent/` entra no `.agent/.npmignore` no mesmo commit.
 **Última recuperação:** (nunca registrada)
+
+## 2026-11-27 — auto_fix_on_edit.py esvaziou um arquivo .js (0 bytes)
+**Gatilho:** arquivo .js/.ts vazio logo depois de um Edit, "o arquivo sumiu", Prettier via hook, npx demorando
+**Confiança:** 🟡 Provável (causa inferida, não reproduzida)
+**Sintoma:** Um Edit em `bin/devbureau.js` (860 linhas) terminou com o arquivo em 0 bytes. O conteúdo foi restaurado com `git show HEAD:bin/devbureau.js`.
+**Causa raiz (provável):** O hook PostToolUse `auto_fix_on_edit.py` roda `auto_fixer.py` → `npx prettier --write` e `npx eslint --fix` com `timeout=30`. Sem Prettier instalado no projeto, o `npx` baixa o pacote primeiro; o processo morto no meio da escrita deixa o arquivo truncado. O hook engole a exceção, então nada avisa.
+**Solução usada:** restaurar do git e aplicar a mudança por script (Bash), que não dispara o hook de Edit.
+**Correção (2026-11-28):** `auto_fixer.py` só chama ESLint/Prettier quando estão em `node_modules/.bin` do projeto (nunca baixa via `npx`), e o hook guarda o conteúdo antes de formatar e o restaura se o arquivo sair vazio (`restore_if_truncated`). Testes: `TestAutoFixNeverTruncates`; o hook real num `.js` sem `node_modules` terminou em 1 s com o arquivo intacto.
+**Prevenção:** Ferramenta que reescreve arquivo do usuário sob timeout precisa de rede de segurança (cópia antes, restauração depois), não só de `try/except` silencioso.
+**Última recuperação:** (nunca registrada)

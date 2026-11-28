@@ -111,6 +111,16 @@ def prettier_command(targets: list) -> list:
         targets = targets + KIT_INSTRUCTION_EXCLUDES
     return ["npx", "prettier", "--write"] + targets
 
+def has_local_bin(project_path: Path, tool: str) -> bool:
+    """True when the project installed the tool itself (node_modules/.bin).
+
+    Without it, `npx` downloads the package first; a caller with a timeout (the
+    auto_fix_on_edit hook) can then kill the process mid-write and truncate the file.
+    """
+    bin_dir = project_path / "node_modules" / ".bin"
+    return (bin_dir / tool).exists() or (bin_dir / f"{tool}.cmd").exists()
+
+
 def fix_nodejs(project_path: Path, args: list):
     """Fix Node.js, TS, HTML, CSS projects."""
     web_exts = [".js", ".jsx", ".ts", ".tsx", ".html", ".css", ".json", ".md"]
@@ -128,12 +138,15 @@ def fix_nodejs(project_path: Path, args: list):
     
     # 1. ESLint Fix (only for JS/TS)
     js_ts_targets = [t for t in targets if any(t.endswith(ext) for ext in [".js", ".jsx", ".ts", ".tsx"])]
-    if js_ts_targets:
+    if js_ts_targets and has_local_bin(project_path, "eslint"):
         eslint_cmd = ["npx", "eslint", "--fix"] + (["."] if "." in js_ts_targets else js_ts_targets)
         run_command(eslint_cmd, project_path, "ESLint Fix")
 
     # 2. Prettier Format
-    run_command(prettier_command(targets), project_path, "Prettier Format")
+    if has_local_bin(project_path, "prettier"):
+        run_command(prettier_command(targets), project_path, "Prettier Format")
+    else:
+        print_status("  ⏭️  Prettier not installed in this project (node_modules/.bin): skipped, nothing downloaded", Colors.YELLOW)
 
 def fix_python(project_path: Path, args: list):
     """Fix Python projects."""

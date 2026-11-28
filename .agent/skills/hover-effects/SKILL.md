@@ -40,6 +40,7 @@ Read only the file matching the requested effect's technique:
 5. **Purple Ban applies:** never default to purple/violet/magenta for glows and gradients (frontend-specialist rule). Reference images from social media are usually purple — recolor to the project's palette.
 6. **Cleanup:** listeners removed on unmount, spawned nodes (ripples, particles) removed on `animationend`, canvas contexts released. No leaks.
 7. **Contrast survives the effect:** text must stay ≥ 4.5:1 against the animated background at every frame of the effect.
+8. **Motion budget:** expressive pointer effects belong on the few primary, low-frequency surfaces (hero CTA, featured card). On repeated surfaces (nav items, list rows, every card of a grid) reduce to a color/opacity change ≤ 150ms. Pointer-motion styles live inside `@media (hover: hover) and (pointer: fine)`. See `design-engineering/motion-decisions.md`.
 
 ---
 

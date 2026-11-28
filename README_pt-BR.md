@@ -6,10 +6,10 @@
 > equipe especializada, sem precisar saber programar. Funciona no Claude Code, Cursor, Codex CLI,
 > OpenCode, GitHub Copilot, Antigravity, Windsurf, Cline, Roo Code e Zed.
 
-[![Kit Version](https://img.shields.io/badge/DevBureau-v3.42.0-blue)](https://github.com/fernandotenguan/devbureau)
+[![Kit Version](https://img.shields.io/badge/DevBureau-v3.43.0-blue)](https://github.com/fernandotenguan/devbureau)
 [![Agents](https://img.shields.io/badge/Agents-23-green)](https://github.com/fernandotenguan/devbureau)
-[![Skills](https://img.shields.io/badge/Skills-78-orange)](https://github.com/fernandotenguan/devbureau)
-[![Workflows](https://img.shields.io/badge/Workflows-29-red)](https://github.com/fernandotenguan/devbureau)
+[![Skills](https://img.shields.io/badge/Skills-79-orange)](https://github.com/fernandotenguan/devbureau)
+[![Workflows](https://img.shields.io/badge/Workflows-30-red)](https://github.com/fernandotenguan/devbureau)
 [![Tests](https://img.shields.io/badge/Tests-Automated-brightgreen)](https://github.com/fernandotenguan/devbureau)
 
 > Os links dos badges assumem que o repositório está publicado como `fernandotenguan/devbureau`. Atualize-os se o caminho final publicado for diferente.
@@ -84,7 +84,7 @@ O modo mais poderoso. Você descreve uma funcionalidade, o kit planeja, mostra a
 python .agent/scripts/doctor.py
 ```
 
-Valida os 23 agentes, 78 skills, 29 workflows e scripts mestres em segundos.
+Valida os 23 agentes, 79 skills, 30 workflows e scripts mestres em segundos.
 
 ### 🔒 Guarda Automática de Pre-Commit
 
@@ -394,6 +394,7 @@ No painel de chat do Copilot, digite qualquer comando de barra:
 | `/deploy`           | Checagens prévias + deploy guiado                                |
 | `/preview`          | Inicie o servidor de desenvolvimento local                       |
 | `/status`           | Confira o progresso do projeto                                    |
+| `/design`           | Cria ou eleva um site a padrão profissional, sem cara de IA: direção de arte por nicho, movimento com propósito, teste de estresse e revisão (2 pontos de aprovação) |
 | `/ui-ux-pro-max`    | Design premium de UI/UX em 50 estilos                             |
 | `/clean`            | **Auto-correção e otimização** de código (suporta caminho específico) |
 | `/orchestrate`      | Coordene múltiplos agentes em tarefas complexas                    |
@@ -487,8 +488,8 @@ Os dois diagramas são XML `.drawio` editável (incorporado no próprio `.png`) 
 raiz-do-projeto/
 ├── .agent/
 │   ├── agents/          # 23 personas de IA especialistas
-│   ├── skills/          # 78 módulos de conhecimento
-│   ├── workflows/       # 29 procedimentos de comando de barra
+│   ├── skills/          # 79 módulos de conhecimento
+│   ├── workflows/       # 30 procedimentos de comando de barra
 │   ├── scripts/         # scripts mestres de validação
 │   │   ├── doctor.py          # diagnóstico de saúde do kit
 │   │   ├── checklist.py       # auditoria por prioridade

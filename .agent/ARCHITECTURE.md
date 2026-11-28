@@ -9,8 +9,8 @@
 DevBureau is a modular system consisting of:
 
 - **23 Specialist Agents** - Role-based AI personas
-- **78 Skills** - Domain-specific knowledge modules
-- **29 Workflows** - Slash command procedures
+- **79 Skills** - Domain-specific knowledge modules
+- **30 Workflows** - Slash command procedures
 
 ---
 
@@ -21,8 +21,8 @@ DevBureau is a modular system consisting of:
 ├── ARCHITECTURE.md          # This file
 ├── SCRIPTS_REGISTRY.md      # Deterministic tool inventory (Script-First Protocol)
 ├── agents/                  # 23 Specialist Agents
-├── skills/                  # 78 Skills
-├── workflows/                # 29 Slash Commands
+├── skills/                  # 79 Skills
+├── workflows/                # 30 Slash Commands
 ├── rules/                   # Global Rules (DEVBUREAU.md P0)
 ├── scripts/                 # 9 Master Validation Scripts
 ├── tests/                   # Kit Integrity Tests
@@ -39,7 +39,7 @@ Specialist AI personas for different domains.
 | ---------------------------- | --------------------------- | -------------------------------------------- |
 | `orchestrator`               | Multi-agent coordination     | parallel-agents, behavioral-modes, stack-sizing |
 | `project-planner`             | Discovery, task planning     | brainstorming, plan-writing, stack-sizing      |
-| `frontend-specialist`         | Web UI/UX                   | frontend-design, tailwind-patterns, nextjs-react-expert |
+| `frontend-specialist`         | Web UI/UX                   | frontend-design, design-engineering, tailwind-patterns, nextjs-react-expert |
 | `backend-specialist`          | API, business logic          | api-patterns, nodejs-best-practices, database-design |
 | `database-architect`          | Schema, SQL                 | database-design                              |
 | `api-designer`                | API contract design          | api-patterns, stack-sizing                   |
@@ -63,7 +63,7 @@ Specialist AI personas for different domains.
 
 ---
 
-## 🧩 Skills (78)
+## 🧩 Skills (79)
 
 Modular knowledge domains that agents load on-demand, based on task context. Grouped here by theme; the authoritative source of truth for what exists is always `.agent/skills/` itself — run `python .agent/scripts/doctor.py` to verify this list against reality.
 
@@ -99,6 +99,7 @@ Modular knowledge domains that agents load on-demand, based on task context. Gro
 | Skill | Description |
 | --- | --- |
 | `frontend-design` | Design thinking for web UI — layout, color, typography decisions |
+| `design-engineering` | Craft bar for premium UI — motion budget (frequency + purpose gate), choreography, motion performance, interaction craft, worst-case stress test, taste memory in the project's `DESIGN.md` (adapted from emilkowalski/skills, MIT) |
 | `hover-effects` | Pointer-driven micro-interaction recipes — ripple, spotlight, magnetic, scratch-off, particle/SVG hover effects |
 | `web-design-guidelines` | UI code review against Web Interface Guidelines |
 | `tailwind-patterns` | Tailwind CSS v4, CSS-first config, container queries, design tokens |
@@ -112,8 +113,8 @@ Modular knowledge domains that agents load on-demand, based on task context. Gro
 
 | Skill | Description |
 | --- | --- |
-| `premium-design-orchestrator` | Premium design direction orchestrator — niches, palettes, progressive disclosure |
-| `premium-tech-stack` | The 5 Premium Pillars: GSAP, ScrollSmoother, Swup, Motion, Three.js |
+| `premium-design-orchestrator` | Premium design direction orchestrator — niche art direction, palettes, typography, Direction Brief (stage 2 of `/design`) |
+| `premium-tech-stack` | The 5 Premium Pillars (GSAP, smooth scroll, page transitions, video, Three.js), each used only when the direction brief justifies it |
 
 ### Backend & Languages
 
@@ -229,7 +230,7 @@ Modular knowledge domains that agents load on-demand, based on task context. Gro
 
 ---
 
-## 🔄 Workflows (29)
+## 🔄 Workflows (30)
 
 Slash command procedures. Invoke with `/command`.
 
@@ -244,6 +245,7 @@ Slash command procedures. Invoke with `/command`.
 | `/create`          | Create new features/applications                       |
 | `/debug`           | Systematic problem investigation                       |
 | `/deploy`          | Pre-flight checks + guided deployment                   |
+| `/design`          | Design engineering pipeline — niche art direction → tokens (`DESIGN.md`) → static-first build → purposeful motion → stress test → review, with 2 user checkpoints (NEW or ELEVATE mode) |
 | `/enhance`         | Improve existing code/features                          |
 | `/epic-claim`      | Claim a GitHub epic issue for one session/agent (coordination layer for `/squad`/`/ade`) |
 | `/epic-decompose`  | Record an epic issue's checklist as a structured task list |
@@ -289,7 +291,7 @@ skill-name/
 
 ### Skills With Scripts
 
-17 of the 76 skills ship an executable script alongside their `SKILL.md`:
+17 of the 79 skills ship an executable script alongside their `SKILL.md`:
 
 | Skill | Script(s) |
 | --- | --- |
@@ -408,8 +410,8 @@ python .agent/scripts/sync_ide.py --target all
 | Metric              | Value                                                  |
 | -------------------- | --------------------------------------------------------- |
 | **Total Agents**     | 23                                                         |
-| **Total Skills**     | 78 (+ 10 nested under `game-development`)                  |
-| **Total Workflows**  | 29                                                         |
+| **Total Skills**     | 79 (+ 10 nested under `game-development`)                  |
+| **Total Workflows**  | 30                                                         |
 | **Master Scripts**   | 15 (`doctor`, `checklist`, `verify_all`, `sync_ide`, `auto_fixer`, `auto_preview`, `session_manager`, `install_hooks`, `token_footprint`, `github_coordination`, `blast_radius`, `memory_recall`, `test_gap_check`, `doc_drift_check`, `integrity_manifest`) |
 | **Skills With Scripts** | 17                                                       |
 | **Kit Tests**        | 1 file, parametrized (`test_kit_integrity.py`)              |
@@ -422,6 +424,7 @@ python .agent/scripts/sync_ide.py --target all
 | Need              | Agent                       | Skills / Scripts                          |
 | ------------------ | ----------------------------- | -------------------------------------------- |
 | Web App             | `frontend-specialist`         | nextjs-react-expert, frontend-design          |
+| Site / Landing Design | `frontend-specialist` via `/design` | premium-design-orchestrator, design-engineering, frontend-design |
 | API Contract        | `api-designer`                 | api-patterns, stack-sizing                    |
 | API Implementation  | `backend-specialist`           | api-patterns, nodejs-best-practices            |
 | Mobile              | `mobile-developer`             | mobile-design                                 |

@@ -33,3 +33,8 @@ CHANGELOG.md
 .agent/skills/framework-benchmarking/references/sources.md
 /ecc-benchmark-improvements.md
 /nota-10-kit.md
+
+# Local secrets (API keys for scripts such as ai-image-generator)
+.env
+.env.*
+!.env.example
