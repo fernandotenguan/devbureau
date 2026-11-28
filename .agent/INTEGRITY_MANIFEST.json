@@ -57,7 +57,7 @@
     ".agent/workflows/test.md": "f38ee2fbf542602dff83cb09f8d60e0714ec3c9ee2c099b05f59501d1d2be81d",
     ".agent/workflows/ui-ux-pro-max.md": "8a4e243c79d47de31359883462c0c2d7444f365151c041b6470629ba0203ba18"
   },
-  "generated_at": "2026-11-28T00:44:57.899846+00:00",
+  "generated_at": "2026-11-28T13:03:31.855580+00:00",
   "watched_dirs": [
     ".agent/rules",
     ".agent/agents",

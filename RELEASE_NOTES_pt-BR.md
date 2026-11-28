@@ -15,6 +15,7 @@ O que muda para você a cada versão, em linguagem simples. O `npx devbureau upd
 - **Imagens geradas com o Gemini:** o gerador de imagens do kit agora fala direto com o Gemini (basta uma chave do Google AI Studio no `.env`), e o `/design` usa imagens geradas a partir da direção aprovada quando o cliente não tem fotos. O `.env` passou a ser ignorado pelo git, para a chave nunca ir parar num commit.
 - **Imagens pelo Flow ou pelo app do Gemini, sem chave:** quem tem o plano Google AI Pro pode gerar as fotos à mão. O kit escreve as instruções de cada imagem num arquivo, você cola no Flow e salva com o nome indicado, e o site mostra um espaço reservado bem desenhado até a foto chegar.
 - **`/design` funciona em qualquer projeto:** as regras principais, que todo projeto carrega, agora mandam pedidos de site e landing page para o `/design`, e a instalação protege o `.env` do projeto para nenhuma chave ir parar no git.
+- **Correção importante: arquivo esvaziado ao editar:** em projetos sem formatador instalado, a arrumação automática depois de cada edição podia deixar um arquivo JavaScript vazio. Agora ela só usa ferramentas que o projeto já tem, nunca baixa nada no meio da edição, e devolve o conteúdo original se algo der errado.
 - **O kit aprende o seu gosto:** correções de design que você faz viram regras no `DESIGN.md` do projeto, com o motivo, para a próxima sessão não repetir o erro. Nada é gravado sem a sua aprovação.
 
 ### [3.42.0] - 2026-09-24

@@ -15,6 +15,7 @@ What changes for you in each version, in plain language. `npx devbureau update` 
 - **Images generated with Gemini:** the kit's image generator now talks to Gemini directly (a Google AI Studio key in `.env` is enough), and `/design` uses imagery generated from the approved direction when the client has no photos. `.env` is now git-ignored, so the key never ends up in a commit.
 - **Images through Flow or the Gemini app, no key needed:** if you have a Google AI Pro plan you can generate the photos by hand. The kit writes the instructions for each image to a file, you paste them into Flow and save the result under the given name, and the site shows a designed placeholder until the photo arrives.
 - **`/design` works in any project:** the core rules every project loads now send site and landing-page requests to `/design`, and installing protects the project's `.env` so no key ends up in git.
+- **Important fix: file emptied on edit:** in projects without a formatter installed, the automatic cleanup after each edit could leave a JavaScript file empty. It now uses only tools the project already has, never downloads anything mid-edit, and puts the original content back if something goes wrong.
 - **The kit learns your taste:** design corrections you make become rules in the project's `DESIGN.md`, with the reason, so the next session doesn't repeat the mistake. Nothing is written without your approval.
 
 ### [3.42.0] - 2026-09-24

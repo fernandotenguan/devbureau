@@ -375,6 +375,55 @@ class TestAutoFixerSkipsKitInstructions:
         assert auto_fixer.prettier_command(["README.md"]) == ["npx", "prettier", "--write", "README.md"]
 
 
+# ── auto-fix must never download formatters or leave a file empty ─────────────
+class TestAutoFixNeverTruncates:
+    """The edit hook killed `npx prettier` (downloading itself) at its 30s timeout
+    and left bin/devbureau.js at 0 bytes. Two guards: no npx download, and restore."""
+
+    @staticmethod
+    def _load(name: str, path: Path):
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_node_tools_not_installed_are_never_run(self, tmp_path, monkeypatch) -> None:
+        auto_fixer = self._load("auto_fixer_guard", SCRIPTS_DIR / "auto_fixer.py")
+        calls = []
+        monkeypatch.setattr(auto_fixer, "run_command", lambda cmd, cwd, name: calls.append(name) or True)
+        (tmp_path / "app.js").write_text("const a = 1;\n", encoding="utf-8")
+        auto_fixer.fix_nodejs(tmp_path, [str(tmp_path / "app.js")])
+        assert calls == []
+
+    def test_node_tools_installed_locally_still_run(self, tmp_path, monkeypatch) -> None:
+        auto_fixer = self._load("auto_fixer_guard2", SCRIPTS_DIR / "auto_fixer.py")
+        calls = []
+        monkeypatch.setattr(auto_fixer, "run_command", lambda cmd, cwd, name: calls.append(name) or True)
+        bin_dir = tmp_path / "node_modules" / ".bin"
+        bin_dir.mkdir(parents=True)
+        (bin_dir / "prettier").write_text("", encoding="utf-8")
+        (bin_dir / "eslint.cmd").write_text("", encoding="utf-8")
+        (tmp_path / "app.js").write_text("const a = 1;\n", encoding="utf-8")
+        auto_fixer.fix_nodejs(tmp_path, [str(tmp_path / "app.js")])
+        assert calls == ["ESLint Fix", "Prettier Format"]
+
+    def test_hook_restores_a_file_left_empty(self, tmp_path) -> None:
+        hook = self._load("auto_fix_on_edit", SCRIPTS_DIR / "hooks" / "auto_fix_on_edit.py")
+        target = tmp_path / "devbureau.js"
+        target.write_bytes(b"")
+        assert hook.restore_if_truncated(target, b"console.log(1);\n") is True
+        assert target.read_bytes() == b"console.log(1);\n"
+
+    def test_hook_leaves_formatted_files_alone(self, tmp_path) -> None:
+        hook = self._load("auto_fix_on_edit2", SCRIPTS_DIR / "hooks" / "auto_fix_on_edit.py")
+        target = tmp_path / "app.js"
+        target.write_bytes(b"const a = 1;\n")
+        assert hook.restore_if_truncated(target, b"const a=1\n") is False
+        assert target.read_bytes() == b"const a = 1;\n"
+
+
 # ── Claude Code hook commands must resolve Python on every OS ─────────────────
 class TestHookPythonResolution:
     """A bare `python` does not exist on macOS 12.3+, so every hook would fail
