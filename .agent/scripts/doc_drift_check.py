@@ -64,6 +64,7 @@ KNOWN_NON_REPO_REFS = {
     "SKILL.md",         # every skill directory has one; too generic to resolve to a single file
     "state.json",       # per-squad-instance runtime file (squads/<name>/state.json), not static
     ".gateguard.yml",   # written by the third-party gateguard tool into the user's project, not this repo
+    "DESIGN.md",        # per-project design system the /design workflow writes at the user's project root
 }
 
 
