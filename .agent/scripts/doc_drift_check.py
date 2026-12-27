@@ -65,6 +65,8 @@ KNOWN_NON_REPO_REFS = {
     "state.json",       # per-squad-instance runtime file (squads/<name>/state.json), not static
     ".gateguard.yml",   # written by the third-party gateguard tool into the user's project, not this repo
     "DESIGN.md",        # per-project design system the /design workflow writes at the user's project root
+    "FEATURE_MAP.md",   # per-project feature map (webapp-testing/feature-map.md) at the user's project root
+    "STATE.md",         # per-project milestone file /build-saas writes at the user's project root
 }
 
 
