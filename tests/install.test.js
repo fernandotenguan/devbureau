@@ -23,6 +23,7 @@ function project(files = {}, { git = true } = {}) {
     for (const [file, text] of Object.entries(files)) put(file, text);
     return {
         put,
+        at,
         has: (file) => fs.existsSync(at(file)),
         read: (file) => fs.readFileSync(at(file), "utf8"),
         json: (file) => JSON.parse(fs.readFileSync(at(file), "utf8")),
@@ -164,5 +165,23 @@ describe("installer", { concurrency: 4 }, () => {
         const p = project({}, { git: false });
         assert.equal((await p.run("init")).status, 0);
         assert.equal((await p.run("doctor")).status, 0);
+    });
+
+    it("the installed commands reach the guard from any folder and shell", async () => {
+        const p = project({}, { git: false });
+        await p.run("init");
+        p.put("src/deep/x.txt", "");
+        const commands = {
+            codex: p.json(".codex/hooks.json").hooks.PreToolUse[0].hooks[0].command,
+            antigravity: p.json(".agents/hooks.json").devbureau.PreToolUse[0].hooks[0].command,
+        };
+        const input = JSON.stringify({ hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "git commit --no-verify" } });
+        const shells = process.platform === "win32" ? ["cmd.exe", "powershell.exe"] : ["/bin/sh"];
+        for (const command of Object.values(commands))
+            for (const shell of shells)
+                for (const folder of ["", ".agents", "src/deep"]) {
+                    const run = spawnSync(command, { cwd: p.at(folder), shell, input, encoding: "utf8" });
+                    assert.match(run.stdout, /"deny"/, `${shell} in ${folder}: ${run.stderr}`);
+                }
     });
 });

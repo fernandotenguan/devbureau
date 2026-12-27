@@ -343,8 +343,7 @@ function preCommit() {
     return 1;
 }
 
-function main() {
-    const mode = process.argv[2];
+function main(mode) {
     if (mode === "pre-commit") process.exit(preCommit());
     if (mode === "sync") {
         const copied = syncSkills();
@@ -361,5 +360,5 @@ function main() {
     else if (mode === "antigravity") console.log("{}");
 }
 
-if (require.main === module) main();
-module.exports = { handle, syncSkills, findSecret };
+if (require.main === module) main(process.argv[2]);
+module.exports = { main, handle, syncSkills, findSecret };

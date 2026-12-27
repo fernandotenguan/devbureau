@@ -155,6 +155,12 @@ function sharedFiles(root, requested) {
 const HOOK_MARK = /\.devbureau[/\\]hook\.js|\.agent[/\\]scripts[/\\]/;
 const isOurs = (entry) => HOOK_MARK.test(JSON.stringify(entry));
 
+// Tools start hooks from different folders (Antigravity: .agents/, Codex: wherever
+// the session is), so this walks up to the guard. No $, % or backtick: the same
+// text must survive cmd.exe, PowerShell and sh.
+const findAndRun = (tool) =>
+    `node -e "const p=require('path');let d=process.cwd(),h;for(;;){try{h=require(p.join(d,'.devbureau/hook.js'));break}catch{}if(d===(d=p.dirname(d)))break}h&&h.main('${tool}')"`;
+
 function hookSettings() {
     const shell = "Bash|PowerShell";
     const edit = "Edit|Write|MultiEdit|NotebookEdit";
@@ -169,7 +175,7 @@ function hookSettings() {
     };
     const codexRun = {
         type: "command",
-        command: 'node "$(git rev-parse --show-toplevel)/.devbureau/hook.js" codex',
+        command: findAndRun("codex"),
         timeout: 15,
     };
     const codex = {
@@ -177,7 +183,7 @@ function hookSettings() {
         PostToolUse: [{ matcher: `Bash|apply_patch|${browser}`, hooks: [codexRun] }],
         Stop: [{ hooks: [codexRun] }],
     };
-    const agyRun = { type: "command", command: "node .devbureau/hook.js antigravity", timeout: 15 };
+    const agyRun = { type: "command", command: findAndRun("antigravity"), timeout: 15 };
     const agyTools = "run_command|write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content";
     const antigravity = {
         PreToolUse: [{ matcher: agyTools, hooks: [agyRun] }],
