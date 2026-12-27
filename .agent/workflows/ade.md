@@ -209,6 +209,10 @@ npm test 2>/dev/null || python -m pytest . 2>/dev/null || echo "No tests configu
 - Nenhuma decisão registrada na spec foi silenciosamente trocada por outra durante a Fase 4 (ex.: a spec dizia "validação no backend", o código só validou no frontend).
 - Nenhum item de "Arquivos a criar/modificar" ficou de fora sem uma Condição de PARE registrada explicando por quê.
 
+**Passo 5 — Uso real:** se a mudança tem interface, use-a como um usuário usaria. Com `FEATURE_MAP.md` na raiz, percorra as linhas que a mudança pode afetar e reporte PASS/FAIL/BLOCKED por linha (formato em `webapp-testing/feature-map.md`); sem ele, crie-o com as funcionalidades tocadas.
+
+**Passo 6 — Revisão independente:** se algum gatilho da "Revisão em Dois Eixos" (`code-review-checklist`) disparar, rode-a antes de reportar. O revisor recebe só o diff e a spec aprovada, nunca o raciocínio da Fase 4.
+
 Se algo não corresponder, isso é um achado de QA como qualquer outro — registrar e corrigir antes de declarar a Fase 5 concluída, não só quando os testes automatizados falham.
 
 **Se falhar:** `@debugger` é invocado automaticamente para investigar e corrigir.
@@ -221,7 +225,9 @@ Se algo não corresponder, isso é um achado de QA como qualquer outro — regis
 
 Se `STATE.md` existir na raiz (ver Fase 1, passo 0), atualizar a linha do batch correspondente para `done` (ou `in-progress` se a feature só cobriu parte do batch), e o campo "Last updated". Se não existir, pular este passo — é infraestrutura opcional, só relevante para projetos multi-batch nascidos de um `/build-saas`.
 
-Registrar em `.agent/memory/lessons.md`:
+**Antes de escrever uma lição, tente torná-la uma verificação.** Texto pode ser ignorado; uma checagem que falha, não. Para cada erro corrigido nesta execução, use o primeiro degrau que couber: teste automatizado que falha sem a correção → regra de lint ou de tipo → linha no `FEATURE_MAP.md` → só então texto. Confirme que a verificação falha sem a correção; se ela passaria com o erro presente, não protege nada.
+
+Registrar em `.agent/memory/lessons.md` o que sobrou (julgamento que nenhuma checagem captura):
 
 ```markdown
 ## {DATA} — {Nome da Feature}

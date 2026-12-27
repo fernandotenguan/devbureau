@@ -13,6 +13,7 @@ Hygiene rule.
 
 Usage:
   python .agent/scripts/rule_adherence.py record   # SessionEnd hook (stdin)
+  python .agent/scripts/rule_adherence.py catch-up # SessionStart hook (stdin)
   python .agent/scripts/rule_adherence.py report   # aggregate scorecard
 """
 
@@ -20,9 +21,13 @@ import argparse
 import json
 import re
 import sys
+import time
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "hooks"))
+from _shell import SHELL_TOOLS, strip_heredocs, strip_quoted_regions  # noqa: E402
 
 if sys.platform == "win32":
     try:
@@ -37,13 +42,35 @@ EDIT_TOOLS = {"Edit", "Write", "MultiEdit"}
 COMPLEX_FILE_THRESHOLD = 3  # DEVBUREAU.md: "3+ arquivos" marks a non-trivial task
 LOW_ADHERENCE = 0.5
 
+# Catch-up limits: a session idle for less than this may still be open.
+OPEN_SESSION_SECONDS = 60 * 60
+CATCH_UP_LIMIT = 10
+AUTOMATED_ENTRYPOINT = "sdk-cli"
+
 OPENING_TAG = "DevBureau: Active"
 ANNOUNCEMENT = "Applying knowledge of"
 VERIFY_COMMAND = re.compile(
-    r"\b(pytest|npm (?:test|run build)|pnpm (?:test|build)|yarn (?:test|build)"
-    r"|tsc\b|ruff\b|doctor\.py|checklist\.py|verify_all\.py|go test|cargo test)",
+    r"\b(?:pytest|unittest|vitest|jest|phpunit|rspec|tsc|ruff|mypy|eslint"
+    r"|playwright test|doctor\.py|checklist\.py|verify_all\.py"
+    r"|(?:npm|pnpm|yarn|bun|deno)(?: run)? (?:test|build|lint|check|typecheck)"
+    r"|cargo (?:test|build|check|clippy|run)|go (?:test|build|vet|run)"
+    r"|dotnet (?:test|build|run)|flutter (?:test|analyze|build)"
+    r"|(?:mvn|gradle|gradlew|make) \S|node --(?:test|check)"
+    r")",
     re.IGNORECASE,
 )
+# Running the project's own program is a check too. Matched at command position,
+# through a virtualenv, interpreter flags and quoted paths. The kit's helper
+# scripts don't count: auto_fixer.py proves nothing about behavior.
+RUN_PROGRAM = re.compile(
+    r"(?:^|[;&|(\n])\s*(?:time\s+|nohup\s+|&\s*|\w+=\S*\s+)*"
+    r"[\"']?(?:[^\s\"';&|]*[/\\])?(?:python[\d.]*|py|node)(?:\.exe)?[\"']?"
+    r"(?:\s+-(?:X\s+\S+|[\w.=-]+))*\s+"
+    r"(?:\"(?P<dq>[^\"\n]+)\"|'(?P<sq>[^'\n]+)'|(?P<bare>[^\s\"';&|]+))",
+    re.IGNORECASE,
+)
+PROGRAM_FILE = re.compile(r"\.(?:py|[cm]?[jt]s)$", re.IGNORECASE)
+KIT_SCRIPT = re.compile(r"\.agent[/\\]scripts[/\\]")
 PORTUGUESE = re.compile(
     r"\b(não|também|então|você|porque|apenas|sobre)\b", re.IGNORECASE
 )
@@ -91,12 +118,23 @@ def content_blocks(entry: dict) -> list:
 
 def is_human_turn(entry: dict) -> bool:
     """A real user message, as opposed to a tool result echoed back as 'user'."""
-    if entry.get("type") != "user":
+    if entry.get("type") != "user" or entry.get("isMeta"):
         return False
     content = entry.get("message", {}).get("content")
     if isinstance(content, str):
         return True
     return not any(b.get("type") == "tool_result" for b in content_blocks(entry))
+
+
+def runs_a_check(command: str) -> bool:
+    """True when the command runs a check, not when it only mentions one."""
+    if VERIFY_COMMAND.search(strip_quoted_regions(command)):
+        return True
+    programs = (
+        match["dq"] or match["sq"] or match["bare"]
+        for match in RUN_PROGRAM.finditer(strip_heredocs(command))
+    )
+    return any(PROGRAM_FILE.search(p) and not KIT_SCRIPT.search(p) for p in programs)
 
 
 class Session:
@@ -105,7 +143,7 @@ class Session:
     def __init__(self) -> None:
         self.openings: list = []
         self.texts: list = []
-        self.bash_commands: list = []
+        self.shell_commands: list = []
         self.edited_files: set = set()
         self.asked_before_edit = False
         self.announced = False
@@ -149,8 +187,8 @@ class Session:
         tool_input = block.get("input", {})
         if name == "AskUserQuestion" and not self._edited_yet:
             self.asked_before_edit = True
-        if name == "Bash":
-            self.bash_commands.append(str(tool_input.get("command", "")))
+        if name in SHELL_TOOLS:
+            self.shell_commands.append(str(tool_input.get("command", "")))
         if name in EDIT_TOOLS:
             path = tool_input.get("file_path")
             if path:
@@ -183,14 +221,14 @@ def check_fresh_evidence(session: Session) -> str:
     if not session.edited_files:
         return NA
     return (
-        PASS if any(VERIFY_COMMAND.search(c) for c in session.bash_commands) else FAIL
+        PASS if any(runs_a_check(c) for c in session.shell_commands) else FAIL
     )
 
 
 def check_auto_fixer(session: Session) -> str:
     if not session.edited_files:
         return NA
-    return PASS if any("auto_fixer.py" in c for c in session.bash_commands) else FAIL
+    return PASS if any("auto_fixer.py" in c for c in session.shell_commands) else FAIL
 
 
 def check_gate_before_edit(session: Session) -> str:
@@ -243,8 +281,15 @@ def command_record() -> None:
     if not entries:
         return
 
+    append_row(entries, payload.get("session_id", ""))
+
+
+def append_row(entries: list, session_id: str) -> None:
     row = evaluate(entries)
-    row["session_id"] = payload.get("session_id", "")
+    row["session_id"] = session_id
+    row["entrypoint"] = next(
+        (e["entrypoint"] for e in entries if e.get("entrypoint")), ""
+    )
     row["recorded_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     try:
@@ -253,6 +298,49 @@ def command_record() -> None:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
     except OSError:
         return
+
+
+def missed_transcripts(current: str, recorded: set) -> list:
+    """Finished sessions of this project with no ledger row, newest first."""
+    folder = Path(current).parent
+    if not current or not folder.is_dir():
+        return []
+    cutoff = time.time() - OPEN_SESSION_SECONDS
+    candidates = [
+        (path.stat().st_mtime, path)
+        for path in folder.glob("*.jsonl")
+        if path.stem not in recorded and path.stem != Path(current).stem
+    ]
+    finished = sorted((c for c in candidates if c[0] < cutoff), reverse=True)
+    return [path for _, path in finished[:CATCH_UP_LIMIT]]
+
+
+def catch_up(current: str) -> int:
+    """Record sessions whose SessionEnd never fired, which is what happens when
+    an editor window is closed. Returns how many were recovered."""
+    recorded = {row.get("session_id") for row in load_rows()}
+    recovered = 0
+    for path in missed_transcripts(current, recorded):
+        entries = load_entries(str(path))
+        if entries:
+            append_row(entries, path.stem)
+            recovered += 1
+    return recovered
+
+
+def command_catch_up() -> None:
+    """SessionStart hook. Prints nothing: its stdout would enter the context."""
+    try:
+        payload = json.loads(sys.stdin.read())
+    except (json.JSONDecodeError, ValueError):
+        return
+    catch_up(payload.get("transcript_path", ""))
+
+
+def interactive(rows: list) -> list:
+    """Drop headless runs: nobody is there to be asked or to read a tag. Rows
+    from before the entrypoint was stored are kept, since it is unknown."""
+    return [r for r in rows if r.get("entrypoint") != AUTOMATED_ENTRYPOINT]
 
 
 def load_rows() -> list:
@@ -268,7 +356,8 @@ def load_rows() -> list:
 
 
 def command_report() -> None:
-    rows = load_rows()
+    all_rows = load_rows()
+    rows = interactive(all_rows)
     print(f"\n{BOLD}📊 DevBureau — Rule Adherence{RESET}")
     if not rows:
         print(
@@ -286,6 +375,11 @@ def command_report() -> None:
     print(
         f"  {CYAN}Sessions:{RESET} {len(rows)} ({complex_sessions} complex)   "
         f"{CYAN}Ledger:{RESET} {LEDGER.relative_to(REPO_ROOT)}"
+    )
+    unknown = sum(1 for r in rows if not r.get("entrypoint"))
+    print(
+        f"  {CYAN}Left out:{RESET} {len(all_rows) - len(rows)} automated   "
+        f"{CYAN}Origin unknown:{RESET} {unknown}"
     )
     print(f"\n  {'Rule':<44} {'Rate':>7}  {'n':>4}  Confidence")
     print(f"  {'-' * 44} {'-' * 7}  {'-' * 4}  ----------")
@@ -321,11 +415,13 @@ def command_report() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["record", "report"])
+    parser.add_argument("command", choices=["record", "catch-up", "report"])
     args = parser.parse_args()
 
     if args.command == "record":
         command_record()
+    elif args.command == "catch-up":
+        command_catch_up()
     else:
         command_report()
 

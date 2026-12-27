@@ -20,7 +20,7 @@
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
@@ -47,7 +47,7 @@
         ]
       },
       {
-        "matcher": "Edit|Write|MultiEdit|Bash",
+        "matcher": "Edit|Write|MultiEdit|Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
@@ -107,7 +107,7 @@
         ]
       },
       {
-        "matcher": "Edit|Write|MultiEdit|Bash|Grep|Read",
+        "matcher": "Edit|Write|MultiEdit|Bash|PowerShell|Grep|Read",
         "hooks": [
           {
             "type": "command",
@@ -143,6 +143,15 @@
             "command": "$(command -v py >/dev/null 2>&1 && echo \"py -3\" || (command -v python3 2>/dev/null | grep -qv WindowsApps && echo python3) || echo python) \"$CLAUDE_PROJECT_DIR/.agent/scripts/hooks/reinject_on_compact.py\""
           }
         ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$(command -v py >/dev/null 2>&1 && echo \"py -3\" || (command -v python3 2>/dev/null | grep -qv WindowsApps && echo python3) || echo python) \"$CLAUDE_PROJECT_DIR/.agent/scripts/rule_adherence.py\" catch-up"
+          }
+        ]
       }
     ],
     "SessionEnd": [
@@ -170,6 +179,17 @@
           {
             "type": "command",
             "command": "$(command -v py >/dev/null 2>&1 && echo \"py -3\" || (command -v python3 2>/dev/null | grep -qv WindowsApps && echo python3) || echo python) \"$CLAUDE_PROJECT_DIR/.agent/scripts/context_cost.py\" record"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$(command -v py >/dev/null 2>&1 && echo \"py -3\" || (command -v python3 2>/dev/null | grep -qv WindowsApps && echo python3) || echo python) \"$CLAUDE_PROJECT_DIR/.agent/scripts/hooks/require_evidence.py\""
           }
         ]
       }

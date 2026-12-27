@@ -7,7 +7,7 @@ solution, never a fit to the visible cases. The cheapest way to fake a green
 suite is to delete, empty or skip the test that fails, and nothing enforced
 that until now. This blocks the three mechanical forms of it:
 
-  - deleting or renaming a test file from Bash
+  - deleting or renaming a test file from Bash or PowerShell
   - adding a skip/xfail marker that wasn't there before
   - rewriting a test file down to a fraction of its previous size
 
@@ -23,6 +23,8 @@ import os
 import re
 import sys
 from pathlib import Path
+
+from _shell import SHELL_TOOLS, strip_heredocs
 
 if sys.platform == "win32":
     try:
@@ -40,7 +42,7 @@ TEST_PATH = re.compile(
 
 # Deleting a path that looks like a test, from the shell.
 DELETE_COMMAND = re.compile(
-    r"(?:^|[;&|]\s*)(?:rm|del|erase)\s+[^;&|]*|(?:^|[;&|]\s*)git\s+rm\s+[^;&|]*",
+    r"(?:^|[;&|\n]\s*)(?:git\s+rm|remove-item|rm|ri|rd|rmdir|del|erase)\s+[^;&|\n]*",
     re.IGNORECASE,
 )
 
@@ -76,10 +78,9 @@ def block(message: str) -> None:
     sys.exit(2)
 
 
-def check_bash(command: str) -> None:
-    for fragment in DELETE_COMMAND.findall(command):
-        target = fragment if isinstance(fragment, str) else " ".join(fragment)
-        for token in target.split():
+def check_shell(command: str) -> None:
+    for fragment in DELETE_COMMAND.findall(strip_heredocs(command)):
+        for token in fragment.replace('"', " ").replace("'", " ").split():
             if token.startswith("-"):
                 continue
             if looks_like_test(token):
@@ -129,8 +130,8 @@ def main() -> None:
     tool = payload.get("tool_name")
     tool_input = payload.get("tool_input", {})
 
-    if tool == "Bash":
-        check_bash(tool_input.get("command", ""))
+    if tool in SHELL_TOOLS:
+        check_shell(tool_input.get("command", ""))
         sys.exit(0)
 
     file_path = tool_input.get("file_path", "")

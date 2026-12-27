@@ -61,7 +61,7 @@ O checklist acima confere categorias, mas não obriga ninguém a procurar. Quand
 
 **Todo achado carrega um cenário de falha concreto:** entrada ou estado → resultado errado ou crash. Para achado de limpeza ou convenção, o custo concreto (o que duplica, o que desperdiça, qual regra quebra). Achado cujo cenário você não consegue nomear vira ❓ QUESTION, nunca 🔴 BLOCKING. Se for preciso cortar a lista, correção vem antes de limpeza.
 
-## Revisão em Dois Eixos (Opcional, mudanças de risco real)
+## Revisão em Dois Eixos (obrigatória quando um gatilho abaixo dispara)
 
 O checklist acima é um único agente, um único passe — suficiente para a maioria das revisões. Para mudanças de risco real, rode dois sub-agentes paralelos e independentes, cada um vendo só o diff e o pedido original (nunca o raciocínio um do outro, para que nenhum contamine o veredito do outro):
 
@@ -75,11 +75,13 @@ O checklist acima é um único agente, um único passe — suficiente para a mai
 - `blast_radius.py` aponta risco HIGH em algum arquivo tocado (`.agent/SCRIPTS_REGISTRY.md`).
 - Usuário pede explicitamente uma revisão mais rigorosa.
 
+Quem construiu não é o revisor: avaliar o próprio trabalho puxa para a aprovação. Em ferramenta sem sub-agentes, faça a revisão numa sessão nova que receba só o diff e o pedido.
+
 Fora desses casos, pule esta seção — um passe único (checklist acima) já basta; rodar os dois eixos em toda revisão é o mesmo desperdício de tokens que o Triple Gate do `loop-forge` evita para loops.
 
 **Como rodar:**
 
-1. Dois `Agent` tool calls com `subagent_type: "Plan"` (sem acesso a Edit/Write — a garantia de "revisor não edita" fica estrutural) e `run_in_background: false` (bloqueia o próximo passo, os dois retornam antes de prosseguir).
+1. No Claude Code, dois `Agent` tool calls com `subagent_type: "Plan"` (sem acesso a Edit/Write — a garantia de "revisor não edita" fica estrutural) e `run_in_background: false` (bloqueia o próximo passo, os dois retornam antes de prosseguir).
 2. Cada um recebe só o diff + o pedido original (ou `{task-slug}.md`) — nunca o veredito ou raciocínio do outro eixo.
 3. Depois que ambos retornarem, junte os achados num relatório único, mesmo vocabulário 🔴/🟡/🟢/❓ desta skill. Uma divergência entre os dois eixos (ex.: Standards aprova, Spec reprova) é ela mesma um achado — não descarte, reporte as duas conclusões.
 

@@ -6,6 +6,13 @@ O que muda para você a cada versão, em linguagem simples. O `npx devbureau upd
 
 ---
 
+### [Próxima versão]
+- **"Pronto" agora exige prova (Claude Code):** se o agente mexer no código e tentar encerrar sem testar, compilar ou abrir o programa, ele é chamado de volta uma vez. Ou ele verifica, ou diz claramente o que ficou sem verificar.
+- **Proteções também no PowerShell:** no Windows, os bloqueios de "pular verificações" e de "apagar testes" só valiam em um dos dois terminais que o agente usa. Agora valem nos dois.
+- **Mapa de funcionalidades:** o projeto pode ter um `FEATURE_MAP.md` com o que o usuário consegue fazer e como conferir cada item. Depois de uma mudança, o agente testa também o que ela pode ter afetado.
+- **Quem constrói não aprova:** no `/ade`, mudanças de risco passam por um revisor separado, que só vê o resultado e o que foi combinado.
+- **Erro corrigido vira teste:** cada correção passa a gerar uma verificação automática sempre que possível, para o mesmo erro não voltar.
+
 ### [3.43.0] - 2026-11-26
 - **Novo comando `/design` para sites sem cara de IA:** cria um site ou eleva um existente seguindo um processo de estúdio. Antes de qualquer código, mostra uma direção visual pensada para o seu nicho (conceito, paleta, fontes, sites reais de referência e a lista exata do que vai se mover) com uma opção recomendada e duas alternativas. No fim, mostra prints e uma avaliação nos quatro critérios que os jurados do Awwwards usam. São só duas paradas para a sua aprovação.
 - **Movimento com propósito, não movimento em tudo:** o kit deixou de exigir animação em todas as seções e efeitos pesados em todo site. Cada animação precisa se justificar (quantas vezes a pessoa vê e para que serve), e o orçamento vai para um ou dois momentos que o visitante lembra. Rolagem suave, 3D e transições de página só entram quando o conceito pede, então os sites também ficam mais leves e rápidos.

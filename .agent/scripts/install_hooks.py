@@ -91,7 +91,7 @@ def main() -> None:
 
     tests_ok = run_check(
         [sys.executable, "-m", "pytest",
-         ".agent/tests/test_kit_integrity.py", "-q", "--tb=short"],
+         ".agent/tests", "-q", "--tb=short"],
         "Kit Integrity Tests",
     )
 

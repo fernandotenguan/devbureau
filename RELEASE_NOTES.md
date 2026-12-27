@@ -6,6 +6,13 @@ What changes for you in each version, in plain language. `npx devbureau update` 
 
 ---
 
+### [Next version]
+- **"Done" now needs proof (Claude Code):** if the agent changes code and tries to finish without testing, building or opening the program, it is called back once. It either checks, or says plainly what was left unverified.
+- **Safeguards also cover PowerShell:** on Windows, the blocks against skipping checks and deleting tests only worked in one of the two terminals the agent uses. They now work in both.
+- **Feature map:** a project can keep a `FEATURE_MAP.md` with what users can do and how to check each item. After a change, the agent also tests what that change may have affected.
+- **The builder doesn't approve its own work:** in `/ade`, risky changes go through a separate reviewer who only sees the result and what was agreed.
+- **Every fixed mistake becomes a test:** each correction now produces an automatic check whenever possible, so the same mistake doesn't return.
+
 ### [3.43.0] - 2026-11-26
 - **New `/design` command for sites that don't look AI-made:** it creates a site or upgrades an existing one following a studio-style process. Before any code, it shows a visual direction built for your niche (concept, palette, fonts, real reference sites and the exact list of what will move) with one recommended option and two alternatives. At the end, it shows screenshots and a score on the four criteria Awwwards juries use. Only two stops for your approval.
 - **Motion with purpose, not motion everywhere:** the kit no longer requires animations on every section or heavy effects on every site. Each animation has to justify itself (how often people see it and what it's for), and the budget goes to one or two moments visitors remember. Smooth scrolling, 3D and page transitions are used only when the concept calls for them, so sites also stay lighter and faster.

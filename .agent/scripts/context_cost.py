@@ -24,6 +24,9 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "hooks"))
+from _shell import SHELL_TOOLS  # noqa: E402
+
 if sys.platform == "win32":
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -78,7 +81,7 @@ def targets_of(name: str, tool_input: dict) -> list:
     if name in SEARCH_TOOLS:
         path = tool_input.get("path")
         return [str(path)] if path else ["(repo-wide search)"]
-    if name == "Bash":
+    if name in SHELL_TOOLS:
         command = str(tool_input.get("command", ""))
         return list(dict.fromkeys(PATH_TOKEN.findall(command)))
     return []

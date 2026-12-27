@@ -711,6 +711,7 @@ Regras escritas dependem de o agente lembrar delas. As mais importantes o DevBur
 | -------------------------------------------------------------------------- | ------------------------------------------- |
 | Pular as verificações automáticas ao salvar uma versão do código           | Bloqueado                                   |
 | Apagar, desativar ou esvaziar um teste para ele "passar"                   | Bloqueado                                   |
+| Dizer "pronto" depois de mexer no código sem testar nada                   | Ele é chamado de volta uma vez: ou testa, ou diz claramente o que ficou sem verificar |
 | Gravar uma senha ou chave de acesso (de pagamento, nuvem, IA) num arquivo  | Bloqueado; o lugar certo é o arquivo `.env` |
 | Editar direto a versão principal de um projeto compartilhado               | Bloqueado; ele cria uma linha de trabalho separada |
 | Mexer no visual sem ler antes as regras do especialista de design          | Bloqueado até ele ler                       |

@@ -6,13 +6,15 @@ Blocks git commands that bypass commit/push hooks via --no-verify or
 "NEVER skip hooks (--no-verify...) unless the user explicitly requests it"
 but nothing enforced that until now - this hook makes it hard-blocking
 instead of advisory.
-No-op for any Bash command that isn't a git invocation.
+No-op for any Bash or PowerShell command that isn't a git invocation.
 Registered in .claude/settings.json by sync_ide.py's generate_claude_config().
 """
 
 import json
 import re
 import sys
+
+from _shell import SHELL_TOOLS, strip_quoted_regions
 
 if sys.platform == "win32":
     try:
@@ -24,21 +26,6 @@ GIT_INVOCATION = re.compile(r"(?:^|[;&|]|\s)git(?:\s|$)")
 NO_VERIFY_FLAG = re.compile(r"(?:^|\s)--no-verify(?:\s|$)")
 HOOKS_PATH_OVERRIDE = re.compile(r"-c\s+core\.hookspath=", re.IGNORECASE)
 
-HEREDOC_BODY = re.compile(r"<<[-~]?\s*['\"]?(\w+)['\"]?.*?\n\1\b", re.DOTALL)
-SINGLE_QUOTED = re.compile(r"'[^']*'")
-DOUBLE_QUOTED = re.compile(r'"[^"]*"')
-
-
-def strip_quoted_regions(command: str) -> str:
-    """Drop heredoc bodies and quoted-string contents before pattern matching,
-    so a commit message that merely *mentions* --no-verify (e.g. describing
-    this very hook) doesn't trip the check. Best-effort, not a full shell
-    parser - nested/escaped quotes inside a heredoc can still confuse it."""
-    command = HEREDOC_BODY.sub("", command)
-    command = SINGLE_QUOTED.sub("''", command)
-    command = DOUBLE_QUOTED.sub('""', command)
-    return command
-
 
 def main() -> None:
     try:
@@ -46,7 +33,7 @@ def main() -> None:
     except json.JSONDecodeError:
         sys.exit(0)
 
-    if payload.get("tool_name") != "Bash":
+    if payload.get("tool_name") not in SHELL_TOOLS:
         sys.exit(0)
 
     raw_command = payload.get("tool_input", {}).get("command", "")

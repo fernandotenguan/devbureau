@@ -34,6 +34,10 @@ permissions: [network, file_write]
 | Components | Find component directories |
 | Features | Read documentation |
 
+### Feature Map
+
+A project with more than a handful of features keeps `FEATURE_MAP.md` in its root: what the user can do, where, which code backs it and how to check it. If it exists, start from it: it tells you which features a change can break. If it doesn't and the app has a user interface, create it with the format and rules in [feature-map.md](feature-map.md).
+
 ### Systematic Testing
 
 1. **Map** - List all routes/APIs

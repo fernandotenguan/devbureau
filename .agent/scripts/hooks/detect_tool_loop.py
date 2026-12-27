@@ -28,8 +28,9 @@ import sys
 
 from _dead_ends import record as record_dead_end
 from _hook_state import append_call
+from _shell import SHELL_TOOLS
 
-LOOP_MATCHER_TOOLS = ("Edit", "Write", "MultiEdit", "Bash", "Grep", "Read")
+LOOP_MATCHER_TOOLS = ("Edit", "Write", "MultiEdit", *SHELL_TOOLS, "Grep", "Read")
 
 
 def looks_like_error(tool_response) -> bool:

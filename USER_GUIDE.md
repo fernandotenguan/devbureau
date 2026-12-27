@@ -711,6 +711,7 @@ Written rules depend on the agent remembering them. For the most important ones 
 | --------------------------------------------------------------------- | -------------------------------------------- |
 | Skip the automatic checks when saving a version of the code           | Blocked                                      |
 | Delete, disable or empty a test to make it "pass"                     | Blocked                                      |
+| Say "done" after changing code without testing anything | It is called back once: it either tests, or says plainly what was left unverified |
 | Write a password or access key (payments, cloud, AI) into a file      | Blocked; the right place is the `.env` file  |
 | Edit the main version of a shared project directly                    | Blocked; it creates a separate line of work  |
 | Change the design without first reading the design specialist's rules | Blocked until it reads them                  |

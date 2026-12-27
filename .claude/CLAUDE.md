@@ -177,6 +177,8 @@ Cada tipo do REQUEST CLASSIFIER tem um teto de referência de tool calls (`pytho
 
 Catch yourself using "should," "probably," or expressing satisfaction ("Done!", "Perfect!") before that evidence exists — that's the signal to stop and run the command first.
 
+**Every correction becomes a check.** When a mistake is corrected (yours or reported by the user), add the test, lint rule or type that fails if it returns, and see it fail without the fix. Write a prose rule only when no check can catch it.
+
 **A passing test suite must reflect a general solution, not a fit to the visible cases.** Never hardcode a value, special-case a specific test input, or add a workaround script to make a suite go green — implement the logic that solves the problem for any valid input. Tests verify correctness; they don't define the solution. If a test itself looks wrong, or the task as stated is infeasible, say so instead of engineering around it.
 
 **Verification depth matches change risk.** Don't spend the same verification effort on every change. A trivial, cosmetic edit needs a syntax/type check. A logic change needs a manual trace through the actual changed path with real inputs. A change touching concurrency, money, or persisted state needs a written-out failure scenario (what happens under a race, a retry, a partial failure) before it's called done. `python .agent/scripts/blast_radius.py <file> --risk` backs this with a concrete score (reference fan-out + critical-domain keywords + 90-day commit churn) instead of a gut call, when the file is uncertain.

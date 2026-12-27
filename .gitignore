@@ -30,6 +30,8 @@ graphify-out/
 CHANGELOG.md
 .agent/memory/pattern-mining-log.md
 .agent/memory/benchmark-log.md
+.agent/memory/archive/pattern-mining-log.md
+.agent/memory/archive/benchmark-log.md
 .agent/skills/framework-benchmarking/references/sources.md
 /ecc-benchmark-improvements.md
 /nota-10-kit.md

@@ -129,6 +129,29 @@ def _repair_legacy_hooks(settings: dict) -> int:
     return fixed
 
 
+# Matchers that shipped naming only Bash left the guards off for PowerShell, the
+# other shell tool Claude Code exposes on Windows.
+SHELL_MATCHER_FIXES = {
+    "Bash": "Bash|PowerShell",
+    "Edit|Write|MultiEdit|Bash": "Edit|Write|MultiEdit|Bash|PowerShell",
+    "Edit|Write|MultiEdit|Bash|Grep|Read": "Edit|Write|MultiEdit|Bash|PowerShell|Grep|Read",
+}
+
+
+def _widen_shell_matchers(settings: dict) -> int:
+    """Add PowerShell to the kit's own hook groups, in place. A group holding
+    any hook the user wrote is left alone. Returns count widened."""
+    widened = 0
+    for event_groups in settings.get("hooks", {}).values():
+        for group in event_groups:
+            replacement = SHELL_MATCHER_FIXES.get(group.get("matcher", ""))
+            commands = [entry.get("command", "") for entry in group.get("hooks", [])]
+            if replacement and all(".agent/scripts/hooks/" in c for c in commands):
+                group["matcher"] = replacement
+                widened += 1
+    return widened
+
+
 def _merge_claude_hook(settings: dict, event: str, matcher: str, command: str) -> None:
     """Add a hook command under settings['hooks'][event] for the given matcher,
     unless that exact command is already registered there."""
@@ -240,6 +263,8 @@ def ensure_claude_protect_hook(dry_run: bool) -> None:
       (frontend-specialist.md's Purple Ban / No Default UI Libraries),
       advisory loop-detection warning mirroring DEVBUREAU.md's Loop
       Detection Rules table.
+    - Stop: hold the turn open once when code was edited and no check
+      succeeded afterwards (Zero-Break protocol).
     - PreToolUse + PostToolUse: advisory MCP server health tracking, warns
       before a call if that server has failed 3+ times in a row."""
     settings_path = REPO_ROOT / ".claude" / "settings.json"
@@ -261,6 +286,10 @@ def ensure_claude_protect_hook(dry_run: bool) -> None:
             f"  {GREEN}✔{RESET} Repaired {repaired} hook command(s) that shipped broken"
         )
 
+    widened = _widen_shell_matchers(settings)
+    if widened:
+        print(f"  {GREEN}✔{RESET} Extended {widened} hook(s) to cover PowerShell")
+
     pruned = _prune_stale_hooks(settings)
     if pruned:
         print(
@@ -281,6 +310,20 @@ def ensure_claude_protect_hook(dry_run: bool) -> None:
         "SessionEnd",
         "",
         PYTHON + ' "$CLAUDE_PROJECT_DIR/.agent/scripts/rule_adherence.py" record',
+    )
+    # SessionEnd never fires when an editor window is closed, so the next start
+    # records what the last one missed. Silent: this stdout enters the context.
+    _merge_claude_hook(
+        settings,
+        "SessionStart",
+        "startup",
+        PYTHON + ' "$CLAUDE_PROJECT_DIR/.agent/scripts/rule_adherence.py" catch-up',
+    )
+    _merge_claude_hook(
+        settings,
+        "Stop",
+        "",
+        PYTHON + ' "$CLAUDE_PROJECT_DIR/.agent/scripts/hooks/require_evidence.py"',
     )
     # Non-destructive and idempotent: only fires above the size ceiling, and
     # moves old entries to archive/ rather than deleting anything (A14).
@@ -322,7 +365,7 @@ def ensure_claude_protect_hook(dry_run: bool) -> None:
     _merge_claude_hook(
         settings,
         "PreToolUse",
-        "Bash",
+        "Bash|PowerShell",
         PYTHON + ' "$CLAUDE_PROJECT_DIR/.agent/scripts/hooks/block_no_verify.py"',
     )
     _merge_claude_hook(
@@ -334,7 +377,7 @@ def ensure_claude_protect_hook(dry_run: bool) -> None:
     _merge_claude_hook(
         settings,
         "PreToolUse",
-        "Edit|Write|MultiEdit|Bash",
+        "Edit|Write|MultiEdit|Bash|PowerShell",
         PYTHON + ' "$CLAUDE_PROJECT_DIR/.agent/scripts/hooks/protect_tests.py"',
     )
     _merge_claude_hook(
@@ -376,7 +419,7 @@ def ensure_claude_protect_hook(dry_run: bool) -> None:
     _merge_claude_hook(
         settings,
         "PostToolUse",
-        "Edit|Write|MultiEdit|Bash|Grep|Read",
+        "Edit|Write|MultiEdit|Bash|PowerShell|Grep|Read",
         PYTHON + ' "$CLAUDE_PROJECT_DIR/.agent/scripts/hooks/detect_tool_loop.py"',
     )
     _merge_claude_hook(
