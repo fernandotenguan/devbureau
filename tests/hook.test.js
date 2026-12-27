@@ -6,6 +6,10 @@ const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
+// Inside a Git hook these point at the repository being committed, and the
+// throwaway repositories below would write to its index.
+for (const name of Object.keys(process.env)) if (name.startsWith("GIT_")) delete process.env[name];
+
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "devbureau-hook-"));
 const HOOK = path.join(ROOT, ".devbureau", "hook.js");
 fs.mkdirSync(path.dirname(HOOK), { recursive: true });

@@ -48,6 +48,17 @@ function removeEmptyFolders(dir) {
     if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
 }
 
+/** Compiled leftovers that Python rebuilds by itself. */
+function removePythonCache(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        const full = path.join(dir, entry.name);
+        if (entry.name === "__pycache__") fs.rmSync(full, { recursive: true, force: true });
+        else removePythonCache(full);
+    }
+}
+
 function parseJson(file) {
     const text = read(file);
     if (text === null) return {};
@@ -322,7 +333,10 @@ function install(root, { force = false, dryRun = false, tools = [], addExtras = 
     const old = oldKitFiles(root);
     for (const file of old) if (!dryRun) fs.rmSync(path.join(root, file), { force: true });
     report.removed += old.length;
-    if (!dryRun) removeEmptyFolders(path.join(root, ".agent"));
+    if (!dryRun) {
+        removePythonCache(path.join(root, ".agent"));
+        removeEmptyFolders(path.join(root, ".agent"));
+    }
 
     const owned = ownedFiles(extras);
     const files = {};

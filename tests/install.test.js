@@ -7,6 +7,10 @@ const path = require("node:path");
 const { createHash } = require("node:crypto");
 const { spawnSync, execFile } = require("node:child_process");
 
+// Inside a Git hook these point at the repository being committed, and the
+// throwaway repositories below would write to its index.
+for (const name of Object.keys(process.env)) if (name.startsWith("GIT_")) delete process.env[name];
+
 const CLI = path.join(__dirname, "../bin/devbureau.js");
 const folders = [];
 after(() => folders.forEach((dir) => fs.rmSync(dir, { recursive: true, force: true })));
@@ -129,6 +133,7 @@ describe("installer", { concurrency: 4 }, () => {
         const old = { hooks: { PreToolUse: [{ matcher: "Bash", hooks: [{ type: "command", command: "python .agent/scripts/hook_guard.py" }] }] }, permissions: { allow: ["Bash(python .agent/scripts/x.py)", "Bash(ls)"] } };
         const p = project({
             ".agent/agents/debugger.md": "shipped",
+            ".agent/scripts/__pycache__/x.pyc": "cache",
             ".agent/skills/mine/SKILL.md": "customized",
             ".agent/memory/lessons.md": "a lesson",
             ".claude/CLAUDE.md": generated,
@@ -141,7 +146,7 @@ describe("installer", { concurrency: 4 }, () => {
         await p.run("update", "--dry-run");
         assert.deepEqual(p.snapshot(), before, "a simulation changes nothing");
         await p.run("update");
-        assert.ok(!p.has(".agent/agents") && !p.has(".claude/CLAUDE.md") && !p.has(".devbureau-manifest.json"));
+        assert.ok(!p.has(".agent/agents") && !p.has(".agent/scripts") && !p.has(".claude/CLAUDE.md") && !p.has(".devbureau-manifest.json"));
         assert.equal(p.read(".agent/skills/mine/SKILL.md"), "customized");
         assert.equal(p.read(".agent/memory/lessons.md"), "a lesson");
         assert.ok(!p.read(".claude/settings.json").includes(".agent/"));
