@@ -7,11 +7,16 @@ O que muda para você a cada versão, em linguagem simples. O `npx devbureau upd
 ---
 
 ### [Próxima versão]
-- **"Pronto" agora exige prova (Claude Code):** se o agente mexer no código e tentar encerrar sem testar, compilar ou abrir o programa, ele é chamado de volta uma vez. Ou ele verifica, ou diz claramente o que ficou sem verificar.
-- **Proteções também no PowerShell:** no Windows, os bloqueios de "pular verificações" e de "apagar testes" só valiam em um dos dois terminais que o agente usa. Agora valem nos dois.
-- **Mapa de funcionalidades:** o projeto pode ter um `FEATURE_MAP.md` com o que o usuário consegue fazer e como conferir cada item. Depois de uma mudança, o agente testa também o que ela pode ter afetado.
-- **Quem constrói não aprova:** no `/ade`, mudanças de risco passam por um revisor separado, que só vê o resultado e o que foi combinado.
-- **Erro corrigido vira teste:** cada correção passa a gerar uma verificação automática sempre que possível, para o mesmo erro não voltar.
+Versão 4.0.0: o kit foi refeito para ser pequeno e igual em todas as ferramentas.
+- **Fale normalmente:** não há mais comandos com barra nem especialistas para chamar pelo nome. Diga o que quer e o guia certo é usado. No lugar de `/ade`, por exemplo, escreva "implemente o lembrete por e-mail".
+- **Muito mais leve:** as regras lidas em toda conversa caíram de cerca de 44 mil para menos de 10 mil caracteres. Os guias só são abertos quando fazem falta.
+- **As mesmas regras em qualquer IA:** Claude Code, Codex, Antigravity e as demais usam a mesma fonte, cada uma no formato que lê de forma nativa. Dá para trocar de ferramenta no meio do projeto.
+- **Um arquivo que lembra do projeto:** o `PROJECT.md` guarda objetivo, decisões, o que funciona e o próximo passo, em linguagem simples.
+- **"Pronto" exige prova:** se a IA mexer no código e tentar encerrar sem conferir, é chamada de volta uma vez. Vale no Claude Code, no Codex e no Antigravity.
+- **Quem constrói não aprova:** mudanças grandes ou delicadas passam por um revisor separado, que não pode editar.
+- **Pergunta antes do que não tem volta:** apagar banco de dados, histórico ou pastas inteiras pede a sua confirmação no Claude Code e no Antigravity.
+- **Não precisa mais de Python:** só do Node.js. O conteúdo especializado virou opcional: `npx devbureau list`.
+- **Atualizar é seguro:** o `update` tira os arquivos antigos que você não mexeu e mantém tudo o que você criou ou alterou.
 
 ### [3.43.0] - 2026-11-26
 - **Novo comando `/design` para sites sem cara de IA:** cria um site ou eleva um existente seguindo um processo de estúdio. Antes de qualquer código, mostra uma direção visual pensada para o seu nicho (conceito, paleta, fontes, sites reais de referência e a lista exata do que vai se mover) com uma opção recomendada e duas alternativas. No fim, mostra prints e uma avaliação nos quatro critérios que os jurados do Awwwards usam. São só duas paradas para a sua aprovação.

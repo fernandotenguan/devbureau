@@ -1,7 +1,7 @@
 {
   "name": "devbureau",
-  "version": "3.43.0",
-  "description": "A multi-agent AI framework for building software with professional quality, across Antigravity, Claude Code, Cursor, Codex CLI, OpenCode, GitHub Copilot, Windsurf, Cline, Roo Code, and Zed.",
+  "version": "4.0.0",
+  "description": "A small, universal kit that helps AI coding agents build reliable projects with people who do not program. Works in Claude Code, Codex, Antigravity, Cursor, Copilot, Windsurf, Cline, Roo Code, Zed and OpenCode.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fernandotenguan/devbureau.git"
@@ -14,33 +14,35 @@
     "devbureau": "bin/devbureau.js"
   },
   "scripts": {
-    "prepack": "node scripts/clean-pycache.js"
+    "test": "node --test tests/content.test.js tests/hook.test.js tests/install.test.js"
   },
   "files": [
     "bin",
-    ".agent",
-    ".mcp.json",
-    "README.md",
-    "README_pt-BR.md",
+    "kit",
+    "!kit/state",
+    "extras",
+    "!**/__pycache__",
     "GUIA_DO_USUARIO.md",
     "USER_GUIDE.md",
+    "README_pt-BR.md",
     "RELEASE_NOTES.md",
-    "RELEASE_NOTES_pt-BR.md",
-    "LICENSE"
+    "RELEASE_NOTES_pt-BR.md"
   ],
   "engines": {
-    "node": ">=16.7.0"
+    "node": ">=18"
   },
   "keywords": [
     "devbureau",
-    "antigravity",
     "ai",
-    "agent",
-    "gemini",
-    "claude-code",
-    "cursor",
+    "agents",
+    "agents-md",
     "skills",
-    "templates"
+    "claude-code",
+    "codex",
+    "antigravity",
+    "cursor",
+    "copilot",
+    "non-programmers"
   ],
   "author": "fernandotenguan",
   "license": "MIT"

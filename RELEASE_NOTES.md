@@ -7,11 +7,16 @@ What changes for you in each version, in plain language. `npx devbureau update` 
 ---
 
 ### [Next version]
-- **"Done" now needs proof (Claude Code):** if the agent changes code and tries to finish without testing, building or opening the program, it is called back once. It either checks, or says plainly what was left unverified.
-- **Safeguards also cover PowerShell:** on Windows, the blocks against skipping checks and deleting tests only worked in one of the two terminals the agent uses. They now work in both.
-- **Feature map:** a project can keep a `FEATURE_MAP.md` with what users can do and how to check each item. After a change, the agent also tests what that change may have affected.
-- **The builder doesn't approve its own work:** in `/ade`, risky changes go through a separate reviewer who only sees the result and what was agreed.
-- **Every fixed mistake becomes a test:** each correction now produces an automatic check whenever possible, so the same mistake doesn't return.
+Version 4.0.0: the kit was rebuilt to be small and the same in every tool.
+- **Just talk:** no more slash commands or specialists to call by name. Say what you want and the right guide is used. Instead of `/ade`, for example, write "add an e-mail reminder".
+- **Much lighter:** the rules read in every conversation went from about 44,000 to under 10,000 characters. Guides are opened only when needed.
+- **The same rules in any AI:** Claude Code, Codex, Antigravity and the others share one source, each in the format it reads natively. You can switch tools mid-project.
+- **A file that remembers the project:** `PROJECT.md` keeps the goal, decisions, what works and the next step, in plain language.
+- **"Done" needs proof:** if the AI changes code and tries to finish without checking, it is called back once. Works in Claude Code, Codex and Antigravity.
+- **The builder doesn't approve its own work:** large or delicate changes go through a separate reviewer that cannot edit.
+- **Asks before the irreversible:** erasing a database, history or whole folders needs your confirmation in Claude Code and Antigravity.
+- **No more Python:** only Node.js. Specialized content became optional: `npx devbureau list`.
+- **Updating is safe:** `update` removes the old files you never touched and keeps everything you created or changed.
 
 ### [3.43.0] - 2026-11-26
 - **New `/design` command for sites that don't look AI-made:** it creates a site or upgrades an existing one following a studio-style process. Before any code, it shows a visual direction built for your niche (concept, palette, fonts, real reference sites and the exact list of what will move) with one recommended option and two alternatives. At the end, it shows screenshots and a score on the four criteria Awwwards juries use. Only two stops for your approval.
