@@ -103,7 +103,8 @@ def main() -> None:
         f"Not done yet: {problem} (DEVBUREAU.md, Zero-Break protocol). Run the "
         "project's own check, or use the changed feature as a user would, and "
         "report what you saw. If it cannot be verified here, tell the user "
-        "plainly what is unverified and why.",
+        "plainly what is unverified and why. Then give the complete final report "
+        "again: this reply replaces the previous one where only the last is shown.",
         file=sys.stderr,
     )
     sys.exit(2)

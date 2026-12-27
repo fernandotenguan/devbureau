@@ -135,6 +135,16 @@ class TestRequireEvidence:
     def test_blocks_edit_without_check(self, tmp_path) -> None:
         assert self.stop(tmp_path, Transcript().human().edit()) == 2
 
+    def test_asks_for_the_whole_report_again(self, tmp_path) -> None:
+        transcript = Transcript().human().edit()
+        data = {"transcript_path": transcript.save(tmp_path / "s.jsonl")}
+        done = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "hooks" / "require_evidence.py")],
+            input=json.dumps(data), capture_output=True, text=True, encoding="utf-8",
+        )
+        assert done.returncode == 2
+        assert "complete final report" in done.stderr
+
     def test_blocks_when_check_came_before_the_edit(self, tmp_path) -> None:
         transcript = Transcript().human().tool("Bash", {"command": "pytest -q"}).edit()
         assert self.stop(tmp_path, transcript) == 2

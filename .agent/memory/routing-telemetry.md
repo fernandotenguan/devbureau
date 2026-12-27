@@ -28,3 +28,4 @@ Sem observação posterior concreta, a linha permanece **Declarada** indefinidam
 | 2026-09-24 | correcoes-alinhamento-4-itens | orchestrator (devops-engineer, documentation-writer) | N/A (já começou multi-agente) | Sim (distribuição, hooks e documentação ao usuário) | Declarada |
 | 2026-11-26 | design-engineering-pipeline | frontend-specialist (+ regras de manutenção do kit) | Não | Sim (todo o escopo é design/UI e docs do kit) | Declarada |
 | 2026-11-26 | design-test-cerne (GREEN do /design) | frontend-specialist via /design (modo NEW) | Não | Sim (landing page única, só design/UI) | Declarada |
+| 2026-12-27 | correcoes-verificacao-e-prova-ab | orchestrator (devops-engineer, test-engineer) | N/A (já começou multi-agente) | Sim (hooks, testes e experimento) | Declarada |
