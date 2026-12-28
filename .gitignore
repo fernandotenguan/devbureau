@@ -1,40 +1,18 @@
-# Ignore
 node_modules/
-.temp_ag_kit/
-antigravity-doc
-/tests
-/others
 __pycache__/
 
-# Runtime scratch state for stateful Claude Code hooks (detect_tool_loop.py,
-# check_mcp_health.py) — per-session JSON, not kit source.
-.agent/.tmp/
-
-# Third-party Claude Code skills installed locally (not part of DevBureau's own kit,
-# e.g. drawio-skill — install per .claude/skills/README.md if you need it again)
-.claude/skills/
-
-# Serena MCP (oraios/serena) project-local cache/config — server stays registered at
-# user scope (available in other projects), just not tracked/used inside this repo.
-.serena/
-
-# GraphIFY outputs (knowledge graph extraction — large, rebuilds on demand)
-graphify-out/
-
-# Kept locally only, never pushed: internal research notes that name the
-# external repos/frameworks DevBureau's own maintenance benchmarked or mined
-# ideas from. The kit itself (agents/skills/workflows) ships without these —
-# they're working notes for whoever maintains this repo, not part of the
-# product. See KIT_MASTER_RULES.md rule 7 (Benchmarking Contínuo) for the
-# workflow these support.
-CHANGELOG.md
-.agent/memory/pattern-mining-log.md
-.agent/memory/benchmark-log.md
-.agent/skills/framework-benchmarking/references/sources.md
-/ecc-benchmark-improvements.md
-/nota-10-kit.md
-
-# Local secrets (API keys for scripts such as ai-image-generator)
+# Secrets
 .env
 .env.*
 !.env.example
+
+# What the guard remembers during a session
+kit/state/
+
+# Local tools and working notes, never published
+.serena/
+.claude/skills/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+graphify-out/
+CHANGELOG.md
