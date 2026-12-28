@@ -12,6 +12,7 @@ description: Build a feature or change end to end so that it works for real use 
    - data saved before this change, in files or in the database;
    - empty, one item, very many, very long text, accents;
    - the action repeated, cancelled or failing halfway;
+   - the screen left open until the next day, or open in two windows at once;
    - who must not be able to do it;
    - every other place that shows or uses the same information: other screens, reports, exports, filters, documentation.
 3. Look for an existing feature shaped like this one and copy its structure.

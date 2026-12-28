@@ -27,11 +27,13 @@ They cannot maintain a complicated system. Prefer, in this order:
 2. One application with one managed database, on a host with a free or fixed-price plan.
 3. More parts only when a stated need forces it (heavy processing, native phone features, thousands of users now).
 
+Everything they must install, keep running or remember to do counts against a solution, and so does losing their data: weigh both and say which one you accepted.
+
 Use mature, well-documented technology in its current stable version. Check versions and prices in official sources instead of trusting memory. Tell the person only what it means: monthly cost, what accounts they will need, who could take over the project.
 
 ## 3. Write `PROJECT.md`
 
-Create it at the root of the project from [PROJECT-template.md](PROJECT-template.md), in the person's language. Keep it under 150 lines: it is read at the start of every session by whichever AI tool is in use.
+Create it at the root of the project from [PROJECT-template.md](PROJECT-template.md), in the person's language, headings included. Keep it under 150 lines: it is read at the start of every session by whichever AI tool is in use.
 
 Cut the work into **slices**. Each slice crosses the whole system and ends in something the person can open and use. "Database ready" is not a slice; "I can register a client and see them in the list" is. The first slice contains the riskiest part of the idea.
 
