@@ -6,7 +6,7 @@ What changes for you in each version, in plain language. `npx devbureau update` 
 
 ---
 
-### [Next version]
+### [4.0.0] - 2026-12-28
 Version 4.0.0: the kit was rebuilt to be small and the same in every tool.
 - **Just talk:** no more slash commands or specialists to call by name. Say what you want and the right guide is used. Instead of `/ade`, for example, write "add an e-mail reminder".
 - **Much lighter:** the rules read in every conversation went from about 44,000 to under 10,000 characters. Guides are opened only when needed.

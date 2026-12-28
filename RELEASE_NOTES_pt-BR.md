@@ -6,7 +6,7 @@ O que muda para você a cada versão, em linguagem simples. O `npx devbureau upd
 
 ---
 
-### [Próxima versão]
+### [4.0.0] - 2026-12-28
 Versão 4.0.0: o kit foi refeito para ser pequeno e igual em todas as ferramentas.
 - **Fale normalmente:** não há mais comandos com barra nem especialistas para chamar pelo nome. Diga o que quer e o guia certo é usado. No lugar de `/ade`, por exemplo, escreva "implemente o lembrete por e-mail".
 - **Muito mais leve:** as regras lidas em toda conversa caíram de cerca de 44 mil para menos de 10 mil caracteres. Os guias só são abertos quando fazem falta.

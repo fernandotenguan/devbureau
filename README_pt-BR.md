@@ -38,6 +38,23 @@ Os modelos atuais já programam bem. O que costuma faltar, quando quem pede não
 | Ações sem volta feitas no impulso | Explicar em uma frase o que pode dar errado e esperar o seu sim |
 | Quem fez aprova o próprio trabalho | Um revisor separado, que não pode editar, nas mudanças grandes ou delicadas |
 
+## Como o kit se organiza
+
+```mermaid
+flowchart TD
+    you["Você conta o que quer"] --> ai["Sua ferramenta de IA"]
+    ai --> rules["AGENTS.md<br/>regras de trabalho"]
+    rules --> memory["PROJECT.md<br/>o que o projeto lembra"]
+    rules --> guides["10 guias, abertos quando precisa"]
+    rules --> reviewers["4 revisores independentes"]
+    ai -.-> guards["Travas automáticas"]
+    guides --> g1["Entender e começar:<br/>start-project, understand-project"]
+    guides --> g2["Construir e entregar:<br/>build-feature, design, fix-bug, go-live"]
+    guides --> g3["Conferir e manter:<br/>check-work, review-work,<br/>security-check, save-routine"]
+    reviewers --> r["Pedido e código, segurança,<br/>uso real, design"]
+    rules -.-> extras["Guias opcionais<br/>só se você adicionar"]
+```
+
 ## O que é instalado
 
 - **`AGENTS.md`**: as regras de trabalho, em menos de 100 linhas. É o formato que quase todas as ferramentas leem; para as que têm um arquivo próprio, o instalador cria um apontamento.
@@ -78,7 +95,7 @@ npx devbureau doctor                    # confere se está tudo funcionando
 npx devbureau uninstall                 # remove o kit e deixa o seu trabalho
 ```
 
-**Vem da versão 3?** O mesmo `update` faz a passagem: tira os arquivos antigos que você não mexeu e mantém os que você criou ou alterou. Os comandos com barra, como `/ade` e `/design`, deixaram de existir; peça a mesma coisa em uma frase.
+**Vem da versão 3?** O mesmo `update` faz a passagem: tira os arquivos antigos que você não mexeu e mantém os que você criou ou alterou. Numa instalação muito antiga, sem o arquivo `.devbureau-manifest.json`, nada é removido: a pasta `.agent/` antiga fica ao lado do kit novo, e você pode apagá-la depois de guardar o que for seu. Os comandos com barra, como `/ade` e `/design`, deixaram de existir; peça a mesma coisa em uma frase.
 
 O que mudou em cada versão está nas [novidades](RELEASE_NOTES_pt-BR.md).
 

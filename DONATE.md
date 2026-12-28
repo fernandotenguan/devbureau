@@ -10,7 +10,7 @@ If this kit saves you time, consider supporting its development.
   <img src="pix-fernando.png" alt="PIX QR Code" width="180" />
 </p>
 
-**Pix key:** `fernando.tenguan@gmail.com`
+**Pix key:** `49880f90-4254-475c-82f1-a2578a657aad`
 
 ## Crypto (international)
 
@@ -70,7 +70,7 @@ Se este kit economiza seu tempo, considere apoiar o desenvolvimento.
   <img src="pix-fernando.png" alt="QR Code PIX" width="180" />
 </p>
 
-**Chave Pix:** `fernando.tenguan@gmail.com`
+**Chave Pix:** `49880f90-4254-475c-82f1-a2578a657aad`
 
 ## Cripto (internacional)
 

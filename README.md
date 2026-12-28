@@ -38,6 +38,23 @@ Current models already program well. When the person asking doesn't program, wha
 | Irreversible actions on impulse | One sentence on what could go wrong, then waiting for your yes |
 | The builder approving its own work | A separate reviewer that cannot edit, for large or delicate changes |
 
+## How it fits together
+
+```mermaid
+flowchart TD
+    you["You say what you want"] --> ai["Your AI tool"]
+    ai --> rules["AGENTS.md<br/>working rules"]
+    rules --> memory["PROJECT.md<br/>what the project remembers"]
+    rules --> guides["10 guides, opened when needed"]
+    rules --> reviewers["4 independent reviewers"]
+    ai -.-> guards["Automatic guards"]
+    guides --> g1["Understand and start:<br/>start-project, understand-project"]
+    guides --> g2["Build and deliver:<br/>build-feature, design, fix-bug, go-live"]
+    guides --> g3["Check and keep:<br/>check-work, review-work,<br/>security-check, save-routine"]
+    reviewers --> r["Request and code, security,<br/>real use, design"]
+    rules -.-> extras["Optional guides<br/>only if you add them"]
+```
+
 ## What gets installed
 
 - **`AGENTS.md`**: the working rules, in under 100 lines. Nearly every tool reads this format; tools with a file of their own get a pointer to it.
@@ -78,7 +95,7 @@ npx devbureau doctor                    # checks that everything works
 npx devbureau uninstall                 # removes the kit and leaves your work
 ```
 
-**Coming from version 3?** The same `update` makes the move: it removes the old files you never touched and keeps those you created or changed. Slash commands such as `/ade` and `/design` are gone; ask for the same thing in a sentence.
+**Coming from version 3?** The same `update` makes the move: it removes the old files you never touched and keeps those you created or changed. A very old install without a `.devbureau-manifest.json` file has nothing removed: the old `.agent/` folder stays next to the new kit, and you can delete it once you have saved anything of yours in it. Slash commands such as `/ade` and `/design` are gone; ask for the same thing in a sentence.
 
 What changed in each version is in the [release notes](RELEASE_NOTES.md).
 

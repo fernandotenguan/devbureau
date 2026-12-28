@@ -21,6 +21,7 @@
     "kit",
     "!kit/state",
     "extras",
+    "THIRD_PARTY_NOTICES.md",
     "!**/__pycache__",
     "GUIA_DO_USUARIO.md",
     "USER_GUIDE.md",

@@ -577,10 +577,20 @@ function main() {
         doctor,
         uninstall: () => uninstall(args),
     };
-    if (commands[command]) commands[command]();
-    else {
+    // A command changes the folder, so anything it does not understand must stop it before it starts.
+    const flags = { init: ["--dry-run", "--force"], update: ["--dry-run", "--force"], uninstall: ["--dry-run"], list: [], doctor: [], add: [], remove: [] };
+    const isHelp = args.some((arg) => arg === "--help" || arg === "-h" || arg === "help");
+    const unknown = args.filter((arg) =>
+        ["add", "remove"].includes(command) ? arg.startsWith("-") : !flags[command]?.includes(arg) && !(["init", "update"].includes(command) && arg.startsWith("--target=")),
+    );
+    if (commands[command] && !isHelp && !unknown.length) commands[command]();
+    else if (commands[command] && !isHelp) {
+        say(`✘ Opção desconhecida: ${unknown.join(", ")}. Nada foi alterado.`, `✘ Unknown option: ${unknown.join(", ")}. Nothing was changed.`);
         usage();
-        if (!["help", "--help", "-h"].includes(command)) process.exitCode = 1;
+        process.exitCode = 1;
+    } else {
+        usage();
+        if (!isHelp && !["help", "--help", "-h"].includes(command)) process.exitCode = 1;
     }
 }
 

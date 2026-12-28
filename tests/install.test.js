@@ -48,6 +48,17 @@ function project(files = {}, { git = true } = {}) {
 }
 
 describe("installer", { concurrency: 4 }, () => {
+    it("changes nothing when asked for help or given an option it does not know", async () => {
+        const p = project({ "notes.txt": "mine" });
+        const before = p.snapshot();
+        for (const args of [["init", "--help"], ["update", "-h"], ["uninstall", "help"], ["add", "teams", "--help"], ["--help"]])
+            assert.equal((await p.run(...args)).status, 0, args.join(" "));
+        for (const args of [["init", "--dryrun"], ["init", "--path", "elsewhere"], ["uninstall", "--force"], ["add", "teams", "--dry-run"]])
+            assert.equal((await p.run(...args)).status, 1, args.join(" "));
+        assert.deepEqual(p.snapshot(), before);
+        assert.ok(!p.has(".git/hooks/pre-commit"));
+    });
+
     it("a new folder gets every tool's files, and a second run changes nothing", async () => {
         const p = project();
         assert.equal((await p.run("init")).status, 0);
