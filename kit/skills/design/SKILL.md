@@ -7,7 +7,7 @@ description: Create or elevate the look of a site, page or app so it feels made 
 
 Two failures to avoid: the generic page every AI produces, and the clean, timid page that nobody remembers. Careful execution frames a strong idea; it does not replace one.
 
-**Scale the effort.** A site or landing page that must impress: the whole flow. A screen inside a working system: read `DESIGN.md` and the existing screens, stay consistent, and use only "Build" and "Check". Clarity and speed matter more there than originality.
+**Scale the effort.** A site or landing page that must impress: the whole flow. A screen inside a working system: read `DESIGN.md` and the existing screens, stay consistent, and use only "Build" and "Check". Clarity and speed matter more there than originality. When a change has a real visual choice, first show the current screen beside two different options and wait.
 
 ## 1. Direction (before code)
 

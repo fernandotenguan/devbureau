@@ -33,6 +33,9 @@ Current models already program well. When the person asking doesn't program, wha
 | Common without the kit | What the kit asks for |
 |---|---|
 | Technical questions you can't answer | Business questions only, three at most, each with a recommendation |
+| Doing only what was asked | Suggesting improvements, warning about what will cause trouble and explaining the decisions that are costly to undo, in everyday words |
+| A report full of technical terms | What is ready, something to look at, how to try it, what was not checked and the next step |
+| Trusting it because the AI said so | Doubting a result that looks too good and showing proof you can read |
 | "Done!" without testing | Using what was built the way you would, and saying what was seen and what could not be checked |
 | Starting over in every conversation or tool | A `PROJECT.md` with goal, decisions, features and next step, read by any AI |
 | Irreversible actions on impulse | One sentence on what could go wrong, then waiting for your yes |
@@ -45,11 +48,11 @@ flowchart TD
     you["You say what you want"] --> ai["Your AI tool"]
     ai --> rules["AGENTS.md<br/>working rules"]
     rules --> memory["PROJECT.md<br/>what the project remembers"]
-    rules --> guides["10 guides, opened when needed"]
+    rules --> guides["11 guides, opened when needed"]
     rules --> reviewers["4 independent reviewers"]
     ai -.-> guards["Automatic guards"]
     guides --> g1["Understand and start:<br/>start-project, understand-project"]
-    guides --> g2["Build and deliver:<br/>build-feature, design, fix-bug, go-live"]
+    guides --> g2["Build and deliver:<br/>build-feature, design, fix-bug, go-live,<br/>protect-and-sell"]
     guides --> g3["Check and keep:<br/>check-work, review-work,<br/>security-check, save-routine"]
     reviewers --> r["Request and code, security,<br/>real use, design"]
     rules -.-> extras["Optional guides<br/>only if you add them"]
@@ -58,7 +61,7 @@ flowchart TD
 ## What gets installed
 
 - **`AGENTS.md`**: the working rules, in under 100 lines. Nearly every tool reads this format; tools with a file of their own get a pointer to it.
-- **Ten guides**, opened only when the situation calls for them: starting a project, understanding an existing one, building, checking, reviewing, fixing, design, security, going live, and turning a routine into something reusable.
+- **Eleven guides**, opened only when the situation calls for them: starting a project, understanding an existing one, building, checking, reviewing, fixing, design, security, going live, selling with the rights in order, and turning a routine into something reusable.
 - **Four independent reviewers**: request and code, security, real use, and design.
 - **Automatic guards**, which don't depend on the AI remembering a rule.
 

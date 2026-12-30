@@ -33,6 +33,9 @@ Os modelos atuais já programam bem. O que costuma faltar, quando quem pede não
 | Sem o kit, é comum | Com o kit, a orientação é |
 |---|---|
 | Perguntas técnicas que você não sabe responder | Só perguntas de negócio, no máximo três por vez, cada uma com uma recomendação |
+| Fazer só o que foi pedido | Sugerir melhorias, avisar do que vai dar problema e explicar as decisões caras de desfazer, em palavras comuns |
+| Um relatório cheio de termos técnicos | O que ficou pronto, algo para ver, como testar, o que não foi conferido e o próximo passo |
+| Confiar porque a IA disse | Desconfiar de resultado bom demais e mostrar uma prova que você consegue ler |
 | "Pronto!" sem ter testado | Usar o que foi feito como você usaria e contar o que viu, inclusive o que não deu para conferir |
 | Começar do zero a cada conversa ou ferramenta | Um `PROJECT.md` com objetivo, decisões, funcionalidades e próximo passo, lido por qualquer IA |
 | Ações sem volta feitas no impulso | Explicar em uma frase o que pode dar errado e esperar o seu sim |
@@ -45,11 +48,11 @@ flowchart TD
     you["Você conta o que quer"] --> ai["Sua ferramenta de IA"]
     ai --> rules["AGENTS.md<br/>regras de trabalho"]
     rules --> memory["PROJECT.md<br/>o que o projeto lembra"]
-    rules --> guides["10 guias, abertos quando precisa"]
+    rules --> guides["11 guias, abertos quando precisa"]
     rules --> reviewers["4 revisores independentes"]
     ai -.-> guards["Travas automáticas"]
     guides --> g1["Entender e começar:<br/>start-project, understand-project"]
-    guides --> g2["Construir e entregar:<br/>build-feature, design, fix-bug, go-live"]
+    guides --> g2["Construir e entregar:<br/>build-feature, design, fix-bug, go-live,<br/>protect-and-sell"]
     guides --> g3["Conferir e manter:<br/>check-work, review-work,<br/>security-check, save-routine"]
     reviewers --> r["Pedido e código, segurança,<br/>uso real, design"]
     rules -.-> extras["Guias opcionais<br/>só se você adicionar"]
@@ -58,7 +61,7 @@ flowchart TD
 ## O que é instalado
 
 - **`AGENTS.md`**: as regras de trabalho, em menos de 100 linhas. É o formato que quase todas as ferramentas leem; para as que têm um arquivo próprio, o instalador cria um apontamento.
-- **Dez guias**, abertos só quando a situação pede: começar um projeto, entender um existente, construir, conferir, revisar, corrigir, design, segurança, publicar e transformar uma rotina em algo reutilizável.
+- **Onze guias**, abertos só quando a situação pede: começar um projeto, entender um existente, construir, conferir, revisar, corrigir, design, segurança, publicar, vender com os direitos em ordem e transformar uma rotina em algo reutilizável.
 - **Quatro revisores independentes**: do pedido e do código, de segurança, de uso real e de design.
 - **Travas automáticas**, que não dependem de a IA lembrar da regra.
 

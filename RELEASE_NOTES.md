@@ -17,6 +17,10 @@ Version 4.0.0: the kit was rebuilt to be small and the same in every tool.
 - **Asks before the irreversible:** erasing a database, history or whole folders needs your confirmation in Claude Code and Antigravity.
 - **No more Python:** only Node.js. Specialized content became optional: `npx devbureau list`.
 - **Updating is safe:** `update` removes the old files you never touched and keeps everything you created or changed.
+- **The AI becomes a mentor:** it suggests improvements to your idea, warns before a request turns into a problem, explains the choices that are costly to undo and shows which step you are on.
+- **Deliveries you can follow:** what is ready, something to look at, how to try it, what was not checked and the next step.
+- **Proof you can read:** when looking is not enough to judge, the AI builds a green and red page and breaks a copy on purpose to show the error gets caught.
+- **Selling with care:** a new guide organizes who owns the project, what came from others, registration, brand, patent and contract. It prepares the talk with a lawyer and does not replace it.
 
 ### [3.43.0] - 2026-11-26
 - **New `/design` command for sites that don't look AI-made:** it creates a site or upgrades an existing one following a studio-style process. Before any code, it shows a visual direction built for your niche (concept, palette, fonts, real reference sites and the exact list of what will move) with one recommended option and two alternatives. At the end, it shows screenshots and a score on the four criteria Awwwards juries use. Only two stops for your approval.

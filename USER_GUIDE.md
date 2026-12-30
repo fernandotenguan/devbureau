@@ -33,15 +33,20 @@ Talk as you would to someone on your team. Give the problem and who it is for, a
 | Be sure | "Check that this really works." |
 | Know the risks | "Is this safe for patient data?" |
 | Publish | "Put it online." |
+| Trust the result | "How do I know this is right? Show me proof." |
+| Learn along the way | "I want to learn, explain a bit more." |
+| Sell it | "I want to sell this system. What must I settle first?" |
 | Stop repeating yourself | "I ask for this every Monday. Save this process." |
 
 An example of the result you expect, a photo of the spreadsheet or a site you like is worth more than a long description.
 
 ## 4. What to expect
 
+- **Suggestions for your idea.** Up to three, each with its gain and cost. Nothing is built without your yes.
+- **A warning before the problem** and an explanation of the choices that are hard to undo. The decision stays yours.
 - **Few questions, all about the business.** Each comes with a suggestion. "You decide" is a valid answer.
 - **Small deliveries that work.** You see something running early and can change course while it is cheap.
-- **A report of what was checked.** The AI says what it saw working and what it could not verify.
+- **Deliveries you can follow:** what is ready, something to look at, how to try it, what was not checked and the next step.
 - **A pause before anything irreversible.** Publishing, spending, deleting and sending messages wait for your yes. Take your time: this is when to ask "what if it goes wrong?".
 
 ## 5. The file that remembers everything
@@ -55,6 +60,7 @@ The kit watches some situations by itself: passwords ending up in the code, test
 Still up to you:
 
 - **Backups.** Ask: "set up a backup and test that it can be restored".
+- **Legal advice.** The kit organizes the steps and questions for selling or registering, but a lawyer decides.
 - **Passwords and payments.** Type them yourself, on the service's site, never in the conversation.
 - **Accounts in your name.** Hosting, domain and database should be created with your e-mail.
 

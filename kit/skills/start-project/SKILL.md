@@ -14,8 +14,11 @@ Look first: files in the folder, links, spreadsheets or screenshots they gave yo
 - Who uses it, and what do they do today without it?
 - What must it do on day one to be worth using? What can wait?
 - What already exists: data, brand, accounts, budget, deadline, legal limits?
+- Whose is it? Made for an employer or school, or using someone else's files, data or code? It is cheap to settle now and may not be later: if so, or if they mean to sell, follow `protect-and-sell`.
 
 If they say "you decide", decide, and write the assumption in `PROJECT.md`.
+
+Then offer your improvements to the idea, as `AGENTS.md` describes under Mentor them.
 
 A finished product they can already buy cheaply may serve them better than building. If so, say it once, with the price and what they would lose, and respect their choice.
 
@@ -29,7 +32,7 @@ They cannot maintain a complicated system. Prefer, in this order:
 
 Everything they must install, keep running or remember to do counts against a solution, and so does losing their data: weigh both and say which one you accepted.
 
-Use mature, well-documented technology in its current stable version. Check versions and prices in official sources instead of trusting memory. Tell the person only what it means: monthly cost, what accounts they will need, who could take over the project.
+Use mature, well-documented technology in its current stable version. Check versions and prices in official sources instead of trusting memory. Tell the person what it means: why this choice, what the main alternatives would cost them, monthly price, accounts needed, who could take over the project.
 
 ## 3. Write `PROJECT.md`
 

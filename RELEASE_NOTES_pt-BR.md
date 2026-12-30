@@ -17,6 +17,10 @@ Versão 4.0.0: o kit foi refeito para ser pequeno e igual em todas as ferramenta
 - **Pergunta antes do que não tem volta:** apagar banco de dados, histórico ou pastas inteiras pede a sua confirmação no Claude Code e no Antigravity.
 - **Não precisa mais de Python:** só do Node.js. O conteúdo especializado virou opcional: `npx devbureau list`.
 - **Atualizar é seguro:** o `update` tira os arquivos antigos que você não mexeu e mantém tudo o que você criou ou alterou.
+- **A IA vira mentora:** sugere melhorias para a sua ideia, avisa antes de um pedido virar problema, explica as escolhas caras de desfazer e mostra em que etapa vocês estão.
+- **Entregas fáceis de entender:** o que ficou pronto, algo para ver, como testar, o que não foi conferido e o próximo passo.
+- **Prova que você consegue ler:** quando não dá para julgar olhando, a IA monta uma página em verde e vermelho e estraga uma cópia de propósito para mostrar que o erro é pego.
+- **Vender com cuidado:** um guia novo organiza de quem é o projeto, o que veio de terceiros, registro, marca, patente e contrato. Ele prepara a conversa com o advogado, não a substitui.
 
 ### [3.43.0] - 2026-11-26
 - **Novo comando `/design` para sites sem cara de IA:** cria um site ou eleva um existente seguindo um processo de estúdio. Antes de qualquer código, mostra uma direção visual pensada para o seu nicho (conceito, paleta, fontes, sites reais de referência e a lista exata do que vai se mover) com uma opção recomendada e duas alternativas. No fim, mostra prints e uma avaliação nos quatro critérios que os jurados do Awwwards usam. São só duas paradas para a sua aprovação.
