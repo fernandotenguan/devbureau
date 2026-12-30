@@ -35,4 +35,4 @@ For work of several hours, put the slices in `PROJECT.md` and finish one before 
 - [ ] README and the feature list in `PROJECT.md` describe it.
 - [ ] No temporary files, debug output or dead code left behind.
 
-Tell the person what they can do now, where to look, what you decided for them, and what could not be verified.
+Report it as `AGENTS.md` asks under Delivering, and add what you decided for them.

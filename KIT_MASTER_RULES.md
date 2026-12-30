@@ -4,7 +4,7 @@ Leia antes de mudar o kit.
 
 ## Para que ele existe
 
-Uma pessoa que não programa abre a IA que preferir, conta o que quer e recebe um projeto bem feito. O kit só acrescenta o que os agentes atuais ainda não fazem sozinhos: falar a língua dessa pessoa, perguntar só o que é dela decidir, provar que funciona, parar antes do irreversível e lembrar do projeto entre sessões e entre ferramentas.
+Uma pessoa que não programa abre a IA que preferir, conta o que quer e recebe um projeto bem feito. O kit só acrescenta o que os agentes atuais ainda não fazem sozinhos: falar a língua dessa pessoa e orientá-la como um sênior faria (melhorar a ideia, avisar antes, explicar o que é caro desfazer), perguntar só o que é dela decidir, provar que funciona, parar antes do irreversível e lembrar do projeto entre sessões e entre ferramentas.
 
 ## Antes de acrescentar qualquer coisa
 

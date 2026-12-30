@@ -33,15 +33,20 @@ Fale como falaria com uma pessoa da sua equipe. Diga o problema e para quem é, 
 | Ter certeza | "Confere se isso funciona mesmo." |
 | Saber dos riscos | "É seguro para guardar dados de pacientes?" |
 | Publicar | "Coloca no ar." |
+| Confiar no resultado | "Como eu sei que isso está certo? Me mostra uma prova." |
+| Aprender junto | "Quero aprender, explica um pouco mais." |
+| Vender | "Quero vender este sistema. O que preciso resolver antes?" |
 | Parar de repetir | "Toda segunda eu peço isso. Salva esse processo." |
 
 Um exemplo do resultado esperado, uma foto da planilha ou um site de que você gosta valem mais que uma descrição longa.
 
 ## 4. O que esperar
 
+- **Sugestões para a sua ideia.** Até três, com o ganho e o custo de cada uma. Nada é construído sem o seu sim.
+- **Aviso antes do problema** e explicação das escolhas difíceis de desfazer. A decisão continua sua.
 - **Poucas perguntas, todas de negócio.** Cada uma vem com uma sugestão. "Pode decidir" é uma resposta válida.
 - **Entregas pequenas que funcionam.** Você vê algo abrindo cedo e corrige o rumo antes de ficar caro.
-- **Um relato do que foi conferido.** A IA diz o que viu funcionar e o que não conseguiu verificar.
+- **Entregas que dá para entender:** o que ficou pronto, algo para ver, como testar, o que não foi conferido e o próximo passo.
 - **Uma pausa antes do que não tem volta.** Publicar, gastar, apagar e enviar mensagens esperam o seu sim. Leia com calma: é a hora de perguntar "e se der errado?".
 
 ## 5. O arquivo que lembra de tudo
@@ -55,6 +60,7 @@ O kit vigia algumas situações sozinho: senhas indo parar no código, testes ap
 Continua com você:
 
 - **Cópias de segurança.** Peça: "configura um backup e testa se dá para restaurar".
+- **Parecer jurídico.** O kit organiza os passos e as perguntas para vender ou registrar, mas quem decide é um advogado.
 - **Senhas e pagamentos.** Digite você mesmo, no site do serviço, nunca na conversa.
 - **Contas em seu nome.** Hospedagem, domínio e banco de dados devem ser criados com o seu e-mail.
 

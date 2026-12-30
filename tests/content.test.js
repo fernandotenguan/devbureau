@@ -71,3 +71,17 @@ test("user documents exist in both languages with the same sections", () => {
         for (const [, link] of read(file).matchAll(/\]\((?!https?:|#)([^)#\s]+)/g))
             assert.ok(fs.existsSync(path.join(REPO, link)), `${file} -> ${link}`);
 });
+
+test("both READMEs name and count the guides that ship", () => {
+    const shipped = fs.readdirSync(path.join(REPO, "kit/skills"));
+    for (const [file, word] of [["README.md", "guides"], ["README_pt-BR.md", "guias"]]) {
+        const map = read(file).match(/```mermaid([\s\S]*?)```/)[1];
+        assert.match(map, new RegExp(`\\b${shipped.length} ${word}\\b`), `${file}: wrong number of guides`);
+        for (const guide of shipped) assert.ok(map.includes(guide), `${file} does not show ${guide}`);
+    }
+});
+
+test("what the guides send the person to in PROJECT.md is in its template", () => {
+    const template = read("kit/skills/start-project/PROJECT-template.md");
+    for (const heading of ["## Ideas for later", "## Ownership and rights"]) assert.ok(template.includes(heading), heading);
+});
